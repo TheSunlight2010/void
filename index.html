@@ -1,71 +1,2194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VOID</title>
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap");
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNBROKEN</title>
+    <meta id="build-timestamp" name="build-timestamp" content="">
+    <link rel="preload" href="sunlight.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="complex.css">
+    <link rel="stylesheet" href="achievement-toast.css">
+    <link rel="stylesheet" href="music-library.css">
+    <link rel="stylesheet" href="remember.css">
+    <link rel="stylesheet" href="finn-hotel.css">
+    <link rel="stylesheet" href="finn-phone-enhanced.css">
+    <link rel="stylesheet" href="finn-retry.css">
+    <link rel="stylesheet" href="responsive-fit.css">
 
-    * {
-      box-sizing: border-box;
-    }
+    <script src="achievements.js"></script>
+    <style>
+        /* Music-list special visuals for extras screen */
+        .music-item.purple-sparkle {
+            /* richer full purple background */
+            background: linear-gradient(180deg, rgba(128,0,128,0.14), rgba(88,0,88,0.10));
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: transform 220ms ease, box-shadow 220ms ease;
+            border: 1px solid rgba(200,100,255,0.18);
+            box-shadow: 0 8px 24px rgba(128,0,128,0.12), 0 0 18px rgba(255,200,255,0.06), inset 0 0 12px rgba(128,0,128,0.06);
+            border-radius: 8px;
+        }
+        .music-item.purple-sparkle:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(160,40,200,0.18), 0 0 28px rgba(255,200,255,0.12); }
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      background: #000;
-    }
+        /* animated sparkles: brighter, more visible and slightly faster */
+        .music-item.purple-sparkle::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 8% 18%, rgba(255,255,255,0.95) 0 2px, transparent 4px),
+                radial-gradient(circle at 82% 28%, rgba(255,230,255,0.92) 0 2px, transparent 4px),
+                radial-gradient(circle at 48% 68%, rgba(245,230,255,0.9) 0 2px, transparent 4px),
+                radial-gradient(circle at 30% 40%, rgba(200,160,255,0.6) 0 6px, transparent 10px);
+            background-size: 140% 140%;
+            mix-blend-mode: screen;
+            opacity: 0.0;
+            animation: sparkle-fade 1.9s linear infinite;
+            pointer-events: none;
+            transform: translateZ(0);
+            filter: drop-shadow(0 0 6px rgba(220,160,255,0.6));
+        }
 
-    body {
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
+        /* add a fiery gold/purple outline glow using an extra pseudo element */
+        .music-item.purple-sparkle::before {
+            content: "";
+            position: absolute;
+            inset: -1.5px;
+            border-radius: 10px;
+            background: transparent;
+            pointer-events: none;
+            box-shadow: 0 0 12px rgba(160,60,240,0.9), 0 0 28px rgba(255,170,60,0.75);
+            mix-blend-mode: screen;
+            opacity: 0.9;
+            z-index: 0;
+        }
 
-    #countdown {
-      color: #ffe500;
-      font-family: "Orbitron", monospace;
-      font-size: clamp(1.4rem, 7vw, 5.5rem);
-      font-weight: 700;
-      letter-spacing: 0.045em;
-      line-height: 1;
-      white-space: nowrap;
-      text-shadow: 0 0 10px #ffe50075, 0 0 28px #ffe50040;
-      font-variant-numeric: tabular-nums;
-    }
-  </style>
+        @keyframes sparkle-fade {
+            0% { opacity: 0; transform: translateY(0) scale(0.96); }
+            15% { opacity: 1; transform: translateY(-3px) scale(1.03); }
+            55% { opacity: 0.7; transform: translateY(2px) scale(1.01); }
+            100% { opacity: 0; transform: translateY(0) scale(0.96); }
+        }
+
+        /* half purple visual (left half purple, right half normal) */
+        .music-item.half-purple {
+            background: linear-gradient(90deg,
+                rgba(128,0,128,0.18) 0% 50%,
+                rgba(255,215,0,0.02) 50% 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: transform 220ms ease, box-shadow 220ms ease;
+            border-radius: 8px;
+            border: 1px solid rgba(160,50,200,0.12);
+            box-shadow: 0 6px 18px rgba(128,0,128,0.08);
+        }
+        .music-item.half-purple:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(160,60,200,0.12); }
+
+        /* make track text pop on purple items */
+        .music-item.purple-sparkle .track-name,
+        .music-item.half-purple .track-name {
+            display: inline-block;
+            padding-right: 0.4rem;
+            text-shadow: 0 0 8px rgba(128,0,128,0.9), 0 0 14px rgba(255,170,60,0.25);
+            font-weight: 800;
+            color: #FFF3FF;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ensure play button stays visible above pseudo-element */
+        .music-item .game-button { position: relative; z-index: 3; }
+    </style>
 </head>
 <body>
-  <output id="countdown" aria-live="polite"></output>
+    <script src="secret-eggs.js"></script>
+    
+    <div id="waiting-overlay" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000;z-index:26000;pointer-events:auto;">
+        <div style="color:#FFD700;font-family: 'Orbitron', monospace;font-weight:900;font-size:clamp(1.2rem,5vw,2.4rem);letter-spacing:0.08em;">
+            PLEASE WAIT...
+        </div>
+    </div>
 
+    <div id="complex-tarot-overlay" class="complex-tarot-overlay" hidden aria-modal="true" role="dialog" aria-label="Choose your poison">
+        <div class="complex-tarot-inner">
+            <img id="complex-score-sprite" class="complex-score-sprite" src="mr-score_ingame.png" alt="Mr. Score">
+            <div id="complex-tarot-prompt" class="complex-tarot-prompt">Choose your poison.</div>
+            <div id="complex-tarot-cards" class="complex-tarot-cards"></div>
+            <div id="complex-tarot-farewell" class="complex-tarot-farewell" hidden>May it serve you well.</div>
+        </div>
+    </div>
+
+    <div id="complex-hanged-overlay" class="complex-hanged-overlay" hidden role="dialog" aria-modal="true" aria-label="Go For It chance event">
+        <div class="complex-hanged-panel">
+            <div class="complex-hanged-title">GO FOR IT</div>
+            <div class="complex-hanged-meter" aria-label="Chance meter">
+                <div class="complex-hanged-safe"></div>
+                <div id="complex-hanged-marker" class="complex-hanged-marker"></div>
+            </div>
+            <button id="complex-hanged-action" class="game-button" type="button">TAKE THE CHANCE</button>
+            <div class="complex-hanged-hint">Tap or press Space when the marker is near the center.</div>
+        </div>
+    </div>
+
+    
+    <div id="loading-overlay" aria-hidden="true" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;z-index:25000;pointer-events:auto;">
+        <div style="color:#FFD700;font-family: 'Orbitron', monospace;font-weight:900;font-size:clamp(1.2rem,5vw,2.4rem);letter-spacing:0.08em;">
+            LOADING
+        </div>
+    </div>
+
+    <div id="title-screen" class="screen active">
+        <div class="container" style="position:relative;">
+            <h1 class="title">
+                <span class="letter">U</span>
+                <span class="letter">N</span>
+                <span class="letter">B</span>
+                <span class="letter">R</span>
+                <span class="letter">O</span>
+                <span class="letter">K</span>
+                <span class="letter">E</span>
+                <span class="letter">N</span>
+            </h1>
+            <div class="subtitle" style="position:relative;top:-6px;">the unfair fighting game</div>
+            <button id="start-game" class="game-button">ENTER THE VOID</button>
+            <div style="display:flex; gap:0.8rem; margin-top:1rem; flex-wrap:wrap; justify-content:center;">
+                <button id="mechanics-button" class="game-button" style="margin-top: 0;">MECHANICS</button>
+                <button id="shop-button" class="game-button" style="margin-top: 0;">VISIT SHOP</button>
+                <button id="business-button" class="game-button" style="margin-top: 0;">ROLL</button>
+                <button id="extras-button" class="game-button" style="margin-top: 0;">EXTRAS</button>
+            </div>
+            <div id="credits-display-title" class="credits-display" style="margin-top: 1.5rem;">Credits: 0</div>
+
+            
+            <div id="update-notice" aria-live="polite">
+                <div>Hey! This game was recently updated! If you haven't already, please reload the site using this button so the changes take effect!</div>
+                <div style="display:flex;gap:0.5rem;margin-top:0.45rem;justify-content:flex-end;">
+                    <button id="reload-site-btn" class="game-button" style="padding:0.4rem 0.6rem;font-size:0.78rem;min-width:160px;" onclick="location.reload();">RELOAD SITE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div id="character-select" class="screen">
+        <h2 class="screen-title">CHOOSE YOUR CHARACTER</h2>
+        <div id="debug-enemy-picker" class="debug-enemy-picker" hidden>
+            <label for="debug-enemy-select">DEBUG ENEMY</label>
+            <select id="debug-enemy-select"><option value="">Random enemy</option></select>
+        </div>
+        <div class="character-grid">
+            
+        </div>
+    </div>
+
+    <div id="mechanics-screen" class="screen">
+        <h2 class="screen-title">MECHANICS</h2>
+        <div class="mechanics-menu">
+            <button id="mechanics-characters-button" class="game-button">CHARACTERS</button>
+            <button id="mechanics-effects-button" class="game-button">EFFECTS</button>
+            <button id="mechanics-tarot-button" class="game-button" hidden>TAROT CARDS</button>
+            <button id="mechanics-achievements-button" class="game-button" hidden>ACHIEVEMENTS</button>
+        </div>
+        <button id="mechanics-back" class="game-button mechanics-back">BACK TO MENU</button>
+    </div>
+
+    <div id="achievements-screen" class="screen">
+        <h2 class="screen-title">ACHIEVEMENTS</h2>
+        <div id="achievement-grid" class="achievement-grid" aria-live="polite"></div>
+        <div id="achievement-modal" class="achievement-modal" role="dialog" aria-modal="true" aria-labelledby="achievement-modal-title" hidden>
+            <div class="achievement-modal-panel">
+                <button id="achievement-modal-close" class="achievement-modal-close" type="button" aria-label="Close">×</button>
+                <img id="achievement-modal-image" class="achievement-modal-image" alt="">
+                <h3 id="achievement-modal-title"></h3>
+                <p id="achievement-modal-description"></p>
+                <p id="achievement-modal-hint" class="achievement-hint" hidden></p>
+                <span id="achievement-modal-status" class="achievement-status"></span>
+            </div>
+        </div>
+        <button id="achievements-back" class="game-button mechanics-back">BACK TO MECHANICS</button>
+    </div>
+
+    <div id="effects-screen" class="screen">
+        <h2 class="screen-title">EFFECTS</h2>
+        <div class="mechanics-effect-grid">
+            <button class="mechanics-effect-chip" data-effect="bleeding">BLEEDING</button>
+            <button class="mechanics-effect-chip" data-effect="poisoned">POISONED</button>
+            <button class="mechanics-effect-chip" data-effect="burning">BURNING</button>
+            <button class="mechanics-effect-chip" data-effect="freezing">FREEZING</button>
+            <button class="mechanics-effect-chip" data-effect="exhausted">EXHAUSTED</button>
+            <button class="mechanics-effect-chip" data-effect="undetectable">UNDETECTABLE</button>
+            <button class="mechanics-effect-chip" data-effect="karma">KARMA</button>
+            <button class="mechanics-effect-chip" data-effect="cursed">CURSED</button>
+            <button class="mechanics-effect-chip" data-effect="regen">REGEN</button>
+            <button class="mechanics-effect-chip" data-effect="vulnerable">VULNERABLE</button>
+            <button class="mechanics-effect-chip" data-effect="protected">PROTECTED</button>
+            <button class="mechanics-effect-chip" data-effect="lifesteal">LIFESTEAL</button>
+            <button class="mechanics-effect-chip" data-effect="hacked">HACKED</button>
+        </div>
+        <dialog id="effect-description-dialog" class="effect-description-dialog" aria-labelledby="effect-description-title">
+            <div class="effect-dialog-card">
+                <div class="effect-dialog-header">
+                    <div class="effect-dialog-identity">
+                        <div class="effect-dialog-title-group">
+                            <h3 id="effect-description-title"></h3>
+                            <div class="effect-dialog-author">Author: The Sunlight</div>
+                        </div>
+                    </div>
+                    <form method="dialog"><button class="effect-dialog-close" aria-label="Close effect popup">CLOSE</button></form>
+                </div>
+                <div class="effect-dialog-tabs" role="tablist" aria-label="Effect information">
+                    <button id="effect-mechanic-tab" class="bio-tab bio-tab-active" role="tab" aria-selected="true" aria-controls="effect-mechanic-panel">MECHANIC</button>
+                    <button id="effect-description-tab" class="bio-tab" role="tab" aria-selected="false" aria-controls="effect-description-panel">DESCRIPTION</button>
+                </div>
+                <div class="effect-dialog-content">
+                    <div id="effect-mechanic-panel" role="tabpanel" aria-labelledby="effect-mechanic-tab">Insert bio here</div>
+                    <div id="effect-description-panel" role="tabpanel" aria-labelledby="effect-description-tab" hidden>Insert bio here</div>
+                </div>
+            </div>
+        </dialog>
+        <button id="effects-back" class="game-button mechanics-back">BACK TO MECHANICS</button>
+    </div>
+
+    <div id="tarot-screen" class="screen">
+        <h2 class="screen-title">TAROT CARDS</h2>
+        <div id="tarot-card-grid" class="mechanics-effect-grid tarot-card-grid"></div>
+        <dialog id="tarot-description-dialog" class="effect-description-dialog" aria-labelledby="tarot-description-title">
+            <div class="effect-dialog-card">
+                <div class="effect-dialog-header">
+                    <div class="effect-dialog-identity"><div class="effect-dialog-title-group">
+                        <h3 id="tarot-description-title"></h3>
+                        <div class="effect-dialog-author">Author: The Sunlight</div>
+                    </div></div>
+                    <form method="dialog"><button class="effect-dialog-close" aria-label="Close tarot popup">CLOSE</button></form>
+                </div>
+                <div class="effect-dialog-content">
+                    <div id="tarot-mechanic-panel"></div>
+                </div>
+            </div>
+        </dialog>
+        <button id="tarot-back" class="game-button mechanics-back">BACK TO MECHANICS</button>
+    </div>
+
+    <div id="tarot-mastered-flash" class="tarot-mastered-flash" aria-live="assertive" hidden>MASTERED!</div>
+
+    <div id="characters-screen" class="screen">
+        <h2 class="screen-title">CHARACTERS</h2>
+        <div id="characters-list" class="character-grid" style="padding:0.5rem;">
+            
+        </div>
+        <div style="display:flex;gap:0.6rem;margin-top:0.8rem;">
+            <button id="characters-back" class="game-button">BACK TO MECHANICS</button>
+        </div>
+    </div>
+
+    
+    <div id="extras-screen" class="screen">
+        <h2 class="screen-title">EXTRAS</h2>
+        <div style="width:94%; max-width:1100px; display:flex; flex-direction:column; gap:0.6rem; align-items:center;">
+
+                      
+            <div id="calm-room-entry" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.45rem; margin-bottom:0.45rem; border-bottom:1px dashed rgba(255,215,0,0.04);">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                    <div style="font-weight:800;color:#FFD700;">The Calm Room</div>
+                    <div style="font-size:0.82rem;color:#FFA500;margin-top:0.15rem;">A quiet void with drifting stars and a lone cliff.</div>
+                </div>
+                <div>
+                    <button id="calm-room-enter" class="game-button" data-src="calmroom.js">ENTER</button>
+                </div>
+            </div>
+
+            
+            <div id="something-new-entry" style="width:100%; display:none; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.45rem; margin-bottom:0.45rem; border-bottom:1px dashed rgba(255,215,0,0.04);">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                    <div style="font-weight:800;color:#FFD700;">Something New.</div>
+                    <div style="font-size:0.82rem;color:#FFA500;margin-top:0.15rem;">for real this time</div>
+                </div>
+                <div>
+                    <button id="something-new-enter" class="game-button">ENTER</button>
+                </div>
+            </div>
+
+            <div id="gamemode-entry" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.45rem; margin-bottom:0.45rem; border-bottom:1px dashed rgba(255,215,0,0.04);">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                    <div style="font-weight:800;color:#FFD700;">Select Gamemode</div>
+                </div>
+                <select id="game-mode-select" class="game-button" aria-label="Select Gamemode" style="min-width:140px;padding:0.45rem 0.8rem;font-size:0.88rem;">
+                    <option value="normal">Normal</option>
+                    <option value="complex">Complex</option>
+                </select>
+            </div>
+
+            
+            <div id="voicelines-toggle-entry" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.45rem; margin-bottom:0.45rem; border-bottom:1px dashed rgba(255,215,0,0.04);">
+                <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                    <div style="font-weight:800;color:#FFD700;">Voicelines</div>
+                    <div style="font-size:0.82rem;color:#FFA500;margin-top:0.15rem;">Toggle battle voicelines on or off (default: off).</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <button id="voicelines-toggle-btn" class="game-button" style="min-width:140px;padding:0.45rem 0.8rem;font-size:0.88rem;">VOICELINES: OFF</button>
+                </div>
+            </div>
+          
+            <section class="music-library" aria-label="Soundtrack">
+                <div class="music-library-head">
+                    <div>
+                        <div class="music-library-kicker">UNBROKEN · AUDIO ARCHIVE / 01</div>
+                        <h2 class="music-library-title">The Soundtrack</h2>
+                    </div>
+                    <label class="music-search-wrap">
+                        <span aria-hidden="true" class="music-search-icon"></span>
+                        <input id="music-search" type="search" placeholder="Search tracks" autocomplete="off" aria-label="Search soundtrack">
+                    </label>
+                </div>
+                <div class="music-library-meta"><span id="music-track-count"></span><span>PREVIEW TRACK</span></div>
+
+            <div id="music-list" class="music-track-list" aria-live="polite">
+                
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Anticipation</div>
+                    <div><button class="game-button play-music" data-src="Anticipation (4).mp3">PLAY</button></div>
+                </div>
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Anticipation (High)</div>
+                    <div><button class="game-button play-music" data-src="Anticipation (High).mp3">PLAY</button></div>
+                </div>
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">Anticipation (Luna Mix)</div>
+                    <div><button class="game-button play-music" data-src="Anticipation (Luna Mix).mp3">PLAY</button></div>
+                </div>
+
+                
+                <div class="music-item">
+                    <div class="track-name">Call Of A Lensar</div>
+                    <div><button class="game-button play-music" data-src="Call Of A Lensar.mp3">PLAY</button></div>
+                </div>
+                <div class="music-item">
+                    <div class="track-name">Call Of The Star</div>
+                    <div><button class="game-button play-music" data-src="Call Of The Star.mp3">PLAY</button></div>
+                </div>
+                <div class="music-item">
+                    <div class="track-name">Night Sky</div>
+                    <div><button class="game-button play-music" data-src="Night Sky.mp3">PLAY</button></div>
+                </div>
+                <div class="music-item">
+                    <div class="track-name">OLD FRIEND</div>
+                    <div><button class="game-button play-music" data-src="OLD FRIEND.mp3">PLAY</button></div>
+                </div>
+
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">A Promise</div>
+                    <div><button class="game-button play-music" data-src="A Promise.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">A Reflection Of Mistakes</div>
+                    <div><button class="game-button play-music" data-src="A Reflection Of Mistakes.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Back Again</div>
+                    <div><button class="game-button play-music" data-src="Back Again.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Can You Feel It?</div>
+                    <div><button class="game-button play-music" data-src="Can You Feel It_.mp3">PLAY</button></div>
+                </div>
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Constellation</div>
+                    <div><button class="game-button play-music" data-src="Constellation.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Darkness Constricts Me</div>
+                    <div><button class="game-button play-music" data-src="Darkness Constricts Me.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Deciever</div>
+                    <div><button class="game-button play-music" data-src="Deciever.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Diagraphephobia</div>
+                    <div><button class="game-button play-music" data-src="Diagraphephobia.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Ejected</div>
+                    <div><button class="game-button play-music" data-src="Ejected.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Earthshot</div>
+                    <div><button class="game-button play-music" data-src="Earthshot.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Fallen Angel</div>
+                    <div><button class="game-button play-music" data-src="Fallen Angel.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">FAHHHH</div>
+                    <div><button class="game-button play-music" data-src="FAHHHH.mp3">PLAY</button></div>
+                </div>
+
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Forever Mine</div>
+                    <div><button class="game-button play-music" data-src="Forever Mine.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Freedom</div>
+                    <div><button class="game-button play-music" data-src="Freedom.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Gaze Into The Sun</div>
+                    <div><button class="game-button play-music" data-src="Gaze Into The Sun.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Genocides</div>
+                    <div><button class="game-button play-music" data-src="Genocides.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Her</div>
+                    <div><button class="game-button play-music" data-src="Her.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">House Arrest</div>
+                    <div><button class="game-button play-music" data-src="House Arrest.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Irredeemable Little Monster</div>
+                    <div><button class="game-button play-music" data-src="Irredeemable Little Monster.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Law Enforcement</div>
+                    <div><button class="game-button play-music" data-src="Law Enforcement.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Make Your Mark</div>
+                    <div><button class="game-button play-music" data-src="Make Your Mark.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">MEGALOMANIAC</div>
+                    <div><button class="game-button play-music" data-src="MEGALOMANIAC.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">Moonshine</div>
+                    <div><button class="game-button play-music" data-src="Moonshine.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Mother's Calling</div>
+                    <div><button class="game-button play-music" data-src="Mother's Calling.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">Mother's Calling (Adoptive Mix)</div>
+                    <div><button class="game-button play-music" data-src="Cother's Malling.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">One More Night</div>
+                    <div><button class="game-button play-music" data-src="One More Night.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item half-purple" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">One Side In Two Different Coins</div>
+                    <div><button class="game-button play-music" data-src="One Side In Two Different Coins.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">OTHERWORLDLY</div>
+                    <div><button class="game-button play-music" data-src="OTHERWORLDLY.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Our Dream</div>
+                    <div><button class="game-button play-music" data-src="Our Dream.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Our Time Together Has Come To A Close</div>
+                    <div><button class="game-button play-music" data-src="SONG_END.mp3">PLAY</button></div>
+                </div>
+
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Pizza Time</div>
+                    <div><button class="game-button play-music" data-src="Pizza Time.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">RAVE</div>
+                    <div><button class="game-button play-music" data-src="RAVE.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Redemption</div>
+                    <div><button class="game-button play-music" data-src="Redemption.mp3">PLAY</button></div>
+                </div>
+
+
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Roommates</div>
+                    <div><button class="game-button play-music" data-src="Roommates.mp3">PLAY</button></div>
+                </div>
+
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">SAY MY NAME</div>
+                    <div><button class="game-button play-music" data-src="SAY MY NAME.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">SICK BEATS</div>
+                    <div><button class="game-button play-music" data-src="SICK BEATS.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">Spare Them The Rod</div>
+                    <div><button class="game-button play-music" data-src="Spare Them The Rod (4).mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Spare Them The Rod (Alt)</div>
+                    <div><button class="game-button play-music" data-src="Spare Them The Rod (Alt).mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Stalker</div>
+                    <div><button class="game-button play-music" data-src="Stalker.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item the-best-song" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">The Best Song</div>
+                    <div><button class="game-button play-music" data-src="The Best Song.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;" class="track-name">The Call Of The Moon</div>
+                    <div><button class="game-button play-music" data-src="The Call Of The Moon.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Thorn to Be</div>
+                    <div><button class="game-button play-music" data-src="Thorn to Be.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">TOXIC WASTE</div>
+                    <div><button class="game-button play-music" data-src="TOXIC WASTE.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Tsundere Thrashing</div>
+                    <div><button class="game-button play-music" data-src="Tsundere Thrashing.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Two Best Friends</div>
+                    <div><button class="game-button play-music" data-src="Two Best Friends.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item">
+                    <div class="track-name">Tryna Get Back Home</div>
+                    <div><button class="game-button play-music" data-src="Tryna Get Back Home.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">'Till The Void Do Us Part</div>
+                    <div><button class="game-button play-music" data-src="'Till The Void Do Us Part.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Wing and a Snare</div>
+                    <div><button class="game-button play-music" data-src="Wing And a Snare.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Winter Falls</div>
+                    <div><button class="game-button play-music" data-src="Winter Falls.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Who Dares To Shine So Bright</div>
+                    <div><button class="game-button play-music" data-src="Who Dares To Shine So Bright.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Wish You Were Here</div>
+                    <div><button class="game-button play-music" data-src="Wish You Were Here.mp3">PLAY</button></div>
+                </div>
+
+                <div class="music-item purple-sparkle" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">Will Of Our Own</div>
+                    <div><button class="game-button play-music" data-src="Will Of Our Own.mp3">PLAY</button></div>
+                </div>
+
+                
+                <div class="music-item" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.45rem;border-bottom:1px dashed rgba(255,215,0,0.04);">
+                    <div style="color:#FFD700;">You're A Star!</div>
+                    <div><button class="game-button play-music" data-src="You're A Star.mp3">PLAY</button></div>
+                </div>
+
+
+            </div>
+            </section>
+
+            
+            <div style="width:100%; margin-top:0.8rem; display:flex; justify-content:center;">
+                <div id="stainless-placeholder" style="width:100%;max-width:1100px;"></div>
+            </div>
+
+            <script>
+                (function(){
+                    // Build the Stainless Steel entry only after the final fight is beaten,
+                    // and only when blocker.txt is absent.
+                    function createStainlessEntry() {
+                        const parent = document.getElementById('stainless-placeholder');
+                        if (!parent) return;
+
+                        let finalDone = false;
+                        try { finalDone = localStorage.getItem('finalFightCompleted') === 'true'; } catch (e) { finalDone = false; }
+                        if (!finalDone) return;
+
+                        // Build the stainless-item DOM (same structure as the original static markup)
+                        const wrapper = document.createElement('div');
+                        wrapper.style.display = 'flex';
+                        wrapper.style.justifyContent = 'center';
+                        wrapper.style.width = '100%';
+                        wrapper.style.marginTop = '0';
+
+                        const item = document.createElement('div');
+                        item.id = 'stainless-item';
+                        item.className = 'music-item';
+                        item.style.display = 'flex';
+                        item.style.alignItems = 'center';
+                        item.style.justifyContent = 'space-between';
+                        item.style.gap = '0.6rem';
+                        item.style.padding = '0.6rem';
+                        item.style.width = '100%';
+                        item.style.maxWidth = '1100px';
+                        item.style.boxSizing = 'border-box';
+                        item.style.borderBottom = '1px dashed rgba(255,215,0,0.04)';
+                        item.style.opacity = '0.95';
+                        item.style.cursor = 'default';
+
+                        const left = document.createElement('div');
+                        left.style.display = 'flex';
+                        left.style.flexDirection = 'column';
+                        left.style.gap = '0.15rem';
+
+                        const title = document.createElement('div');
+                        title.style.color = '#FFD700';
+                        title.style.fontWeight = '800';
+                        title.textContent = 'Stainless Steel';
+                        left.appendChild(title);
+
+                        const subtitle = document.createElement('div');
+                        subtitle.style.fontSize = '0.78rem';
+                        subtitle.style.color = '#FFA500';
+                        subtitle.style.fontWeight = '700';
+                        subtitle.textContent = 'Minigame — Locked';
+                        left.appendChild(subtitle);
+
+                        const hint = document.createElement('div');
+                        hint.style.fontSize = '0.72rem';
+                        hint.style.color = '#FFCC80';
+                        hint.style.marginTop = '0.25rem';
+                        hint.textContent = 'How to get: Unlock The Knight';
+                        left.appendChild(hint);
+
+                        item.appendChild(left);
+
+                        const right = document.createElement('div');
+                        const btn = document.createElement('button');
+                        btn.className = 'game-button';
+                        btn.textContent = 'LOCKED';
+                        btn.style.minWidth = '96px';
+                        btn.disabled = true;
+                        btn.style.opacity = '0.5';
+                        right.appendChild(btn);
+                        item.appendChild(right);
+
+                        wrapper.appendChild(item);
+                        parent.appendChild(wrapper);
+
+                        // Allow other scripts (initStainlessLauncher / unlockStainlessIfKnight) to find the element
+                    }
+
+                    // Gate the Stainless Steel entry behind blocker.txt:
+                    // if blocker.txt is present, the entry must not appear.
+                    function maybeCreateStainlessEntry() {
+                        fetch('blocker.txt', { method: 'HEAD' }).then(resp => {
+                            if (resp && resp.ok) return;
+                            return fetch('blocker.txt', { method: 'GET' }).then(r2 => {
+                                if (r2 && r2.ok) return;
+                                createStainlessEntry();
+                            }).catch(() => { createStainlessEntry(); });
+                        }).catch(() => {
+                            fetch('blocker.txt', { method: 'GET' }).then(r => {
+                                if (r && r.ok) return;
+                                createStainlessEntry();
+                            }).catch(() => { createStainlessEntry(); });
+                        });
+                    }
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', maybeCreateStainlessEntry);
+                    } else {
+                        maybeCreateStainlessEntry();
+                    }
+                })();
+            </script>
+
+            <div style="display:flex;gap:0.6rem;margin-top:0.8rem;">
+                <button id="extras-back" class="game-button">BACK</button>
+            </div>
+
+            <script>
+                (function(){
+                    // Calm Room launcher: dynamic import calmroom.js when ENTER is pressed
+                    const btn = document.getElementById('calm-room-enter');
+                    if (!btn) return;
+                    if (btn.dataset._attached === '1') return;
+                    btn.dataset._attached = '1';
+                    btn.addEventListener('click', async (e) => {
+                        try {
+                            const mod = await import(new URL('calmroom.js', document.baseURI));
+                            if (mod && typeof mod.default === 'function') {
+                                mod.default();
+                            }
+                        } catch (err) {
+                            console.error('Failed to load calmroom.js', err);
+                            alert('Failed to enter The Calm Room.');
+                        }
+                    });
+
+                    // Something New launcher: only appears after the final fight is completed
+                    (function initSomethingNew() {
+                        const entry = document.getElementById('something-new-entry');
+                        if (!entry) return;
+                        let finalDone = false;
+                        try { finalDone = localStorage.getItem('finalFightCompleted') === 'true'; } catch (e) { finalDone = false; }
+                        if (!finalDone) return;
+                        entry.style.display = 'flex';
+                        const sbtn = document.getElementById('something-new-enter');
+                        if (!sbtn) return;
+                        if (sbtn.dataset._attached === '1') return;
+                        sbtn.dataset._attached = '1';
+                        sbtn.addEventListener('click', async (e) => {
+                            // Immediately raise a black "WAITING..." screen while
+                            // hollowgreen.js loads and starts.
+                            const waiting = document.getElementById('waiting-overlay');
+                            if (waiting) waiting.style.display = 'flex';
+                            try {
+                                const mod = await import(new URL('hollowgreen.js', document.baseURI));
+                                if (mod && typeof mod.default === 'function') {
+                                    mod.default();
+                                    // hollowgreen is up — drop the waiting screen.
+                                    if (waiting) waiting.style.display = 'none';
+                                }
+                            } catch (err) {
+                                if (waiting) waiting.style.display = 'none';
+                                console.error('Failed to load hollowgreen.js', err);
+                            }
+                        });
+                    })();
+
+                    window.updateSomethingNewVisibility = function() {
+                        const entry = document.getElementById('something-new-entry');
+                        if (!entry) return;
+                        let finalDone = false;
+                        try { finalDone = localStorage.getItem('finalFightCompleted') === 'true'; } catch (e) { finalDone = false; }
+                        if (finalDone) {
+                            entry.style.display = 'flex';
+                        }
+                    };
+
+                    // Voicelines toggle wiring for Extras screen
+                    const vbtn = document.getElementById('voicelines-toggle-btn');
+                    function updateVoicelinesButtonLabel(enabled) {
+                        if (!vbtn) return;
+                        vbtn.textContent = `VOICELINES: ${enabled ? 'ON' : 'OFF'}`;
+                    }
+
+                    // Initialize state from localStorage (default: off) and reflect in UI
+                    try {
+                        const stored = localStorage.getItem('voicelinesEnabled');
+                        const enabled = stored === 'true' ? true : false;
+                        // if game.js exposes toggleVoicelines state earlier, sync it
+                        if (typeof window.toggleVoicelines === 'function') {
+                            // ensure global toggle matches stored preference
+                            window.toggleVoicelines(enabled);
+                        } else {
+                            // ensure global flag exists for other scripts to read
+                            window.voicelinesEnabled = enabled;
+                        }
+                        updateVoicelinesButtonLabel(enabled);
+                    } catch (e) {
+                        // fallback: assume off
+                        window.voicelinesEnabled = false;
+                        updateVoicelinesButtonLabel(false);
+                    }
+
+                    if (vbtn && vbtn.dataset.listenerAttached !== '1') {
+                        vbtn.dataset.listenerAttached = '1';
+                        vbtn.addEventListener('click', (ev) => {
+                            try {
+                                // Prefer using exposed API if available
+                                if (typeof window.toggleVoicelines === 'function') {
+                                    const newVal = window.toggleVoicelines();
+                                    updateVoicelinesButtonLabel(newVal);
+                                } else {
+                                    // fallback: toggle localStorage and window flag
+                                    const cur = localStorage.getItem('voicelinesEnabled') === 'true';
+                                    const next = !cur;
+                                    localStorage.setItem('voicelinesEnabled', next ? 'true' : 'false');
+                                    window.voicelinesEnabled = next;
+                                    updateVoicelinesButtonLabel(next);
+                                }
+                            } catch (e) {
+                                console.error('Voicelines toggle failed', e);
+                            }
+                        });
+                    }
+                })();
+            </script>
+        </div>
+    </div>
+
+    <div id="shop-screen" class="screen">
+        <h2 class="screen-title">THE VOID SHOP</h2>
+        <div id="shop-sub-text" style="font-size:0.85rem;color:#FFA500;margin-top:-0.2rem;margin-bottom:0.3rem;font-style:italic;">i dont want you to buy all the characters, just have fun!!</div>
+        <div id="credits-display" class="credits-display">Credits: 0</div>
+        
+        <button id="shop-back-inline" class="game-button" style="margin-top:0.45rem;" onclick="(function(){ const allScreens=document.querySelectorAll('.screen'); allScreens.forEach(s=>s.classList.remove('active')); const title=document.getElementById('title-screen'); if(title) title.classList.add('active'); })()">BACK TO MENU</button>
+        <div class="shop-container">
+            <div class="shop-grid">
+                <div class="shop-item" data-character="cupiditas" data-price="0">
+                    <img loading="lazy" src="cupiditas.png" alt="Cupiditas" class="shop-portrait">
+                    <h3>CUPIDITAS</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">FREE</div>
+                    <button class="buy-button">CLAIM</button>
+                </div>
+                <div class="shop-item" data-character="kite" data-price="0">
+                    <img loading="lazy" src="kite.png" alt="Kite" class="shop-portrait">
+                    <h3>KITE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">FREE</div>
+                    <button class="buy-button">CLAIM</button>
+                </div>
+                <div class="shop-item" data-character="subject192" data-price="0">
+                    <img loading="lazy" src="subject192.png" alt="Subject 192" class="shop-portrait">
+                    <h3>SUBJECT 192</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">FREE</div>
+                    <button class="buy-button">CLAIM</button>
+                </div>
+                <div class="shop-item" data-character="penelope" data-price="100">
+                    <img loading="lazy" src="penelope.png" alt="Penelope" class="shop-portrait">
+                    <h3>PENELOPE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">100 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="mona" data-price="150">
+                    <img loading="lazy" src="mona.png" alt="Mona" class="shop-portrait">
+                    <h3>MONA</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">150 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="terra" data-price="200">
+                    <img loading="lazy" src="terra.png" alt="Terra" class="shop-portrait">
+                    <h3>TERRA</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">200 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="evergreen" data-price="180">
+                    <img loading="lazy" src="evergreen.png" alt="Evergreen" class="shop-portrait">
+                    <h3>EVERGREEN</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">180 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="alba" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="alba.png" alt="Alba" class="shop-portrait">
+                    <h3>ALBA</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="quinn" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="quinn.png" alt="Quinn" class="shop-portrait">
+                    <h3>QUINN</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="victim" data-price="120">
+                    <img loading="lazy" src="victim.png" alt="Victim" class="shop-portrait">
+                    <h3>VICTIM</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">120 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="lahar" data-price="230">
+                    <img loading="lazy" src="lahar.png" alt="Lahar" class="shop-portrait">
+                    <h3>LAHAR</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">230 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="boundless" data-price="170">
+                    <img loading="lazy" src="boundless.png" alt="Boundless" class="shop-portrait">
+                    <h3>BOUNDLESS</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">170 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="kitten" data-price="150">
+                    <img loading="lazy" src="kitten.png" alt="Kitten" class="shop-portrait">
+                    <h3>KITTEN</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">150 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="leonard" data-price="140">
+                    <img loading="lazy" src="leonard.png" alt="Leonard" class="shop-portrait">
+                    <h3>LEONARD</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">140 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="riley" data-price="223">
+                    <img loading="lazy" src="riley.png" alt="Riley" class="shop-portrait">
+                    <h3>RILEY</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">223 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="wonder" data-price="180">
+                    <img loading="lazy" src="wonder.png" alt="Wonder" class="shop-portrait">
+                    <h3>WONDER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">180 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="ginger" data-price="220">
+                    <img loading="lazy" src="ginger.png" alt="Ginger" class="shop-portrait">
+                    <h3>GINGER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">220 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="prime" data-price="330">
+                    <img loading="lazy" src="prime.png" alt="Prime" class="shop-portrait">
+                    <h3>PRIME</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">330 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="daphne" data-price="250">
+                    <img loading="lazy" src="daphne.png" alt="Daphne" class="shop-portrait">
+                    <h3>DAPHNE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">250 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="seven" data-price="310">
+                    <img loading="lazy" src="seven.png" alt="Seven" class="shop-portrait">
+                    <h3>SEVEN</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">310 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="thirteen" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="thirteen.png" alt="Thirteen" class="shop-portrait">
+                    <h3>THIRTEEN</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+                <div class="shop-item" data-character="echo" data-price="200">
+                    <img loading="lazy" src="echo.png" alt="Echo" class="shop-portrait">
+                    <h3>ECHO</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">200 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="twylight" data-price="450">
+                    <img loading="lazy" src="twylight.png" alt="Twylight" class="shop-portrait">
+                    <h3>TWYLIGHT</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">450 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="cestlavie" data-price="195">
+                    <img loading="lazy" src="cestlavie.png" alt="C'est La Vie" class="shop-portrait">
+                    <h3>C'EST LA VIE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">195 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="cyrus" data-price="160">
+                    <img loading="lazy" src="cyrus.png" alt="Cyrus" class="shop-portrait">
+                    <h3>CYRUS</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">160 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="kc" data-price="170">
+                    <img loading="lazy" src="kc.png" alt="KC" class="shop-portrait">
+                    <h3>KC</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">170 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="c11" data-price="175">
+                    <img loading="lazy" src="c11.png" alt="C_11" class="shop-portrait">
+                    <h3>C_11</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">175 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="null" data-price="460">
+                    <img loading="lazy" src="null.png" alt="██████" class="shop-portrait">
+                    <h3>██████</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">460 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="howl" data-price="185">
+                    <img loading="lazy" src="howl.png" alt="Howl" class="shop-portrait">
+                    <h3>HOWL</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">185 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="maturity" data-price="190">
+                    <img loading="lazy" src="maturity.png" alt="Maturity" class="shop-portrait">
+                    <h3>MATURITY</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">190 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="knight" data-price="240">
+                    <img loading="lazy" src="knight.png" alt="The Knight" class="shop-portrait">
+                    <h3>THE KNIGHT</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">240 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="sally" data-price="155">
+                    <img loading="lazy" src="sally.png" alt="Sally" class="shop-portrait">
+                    <h3>SALLY</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">155 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="syre" data-price="175">
+                    <img loading="lazy" src="syre.png" alt="Syre" class="shop-portrait">
+                    <h3>SYRE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">175 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="blitz" data-price="260">
+                    <img loading="lazy" src="blitz.png" alt="Blitz" class="shop-portrait">
+                    <h3>BLITZ</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">260 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="dragon" data-price="295">
+                    <img loading="lazy" src="dragon.png" alt="Dragon" class="shop-portrait">
+                    <h3>DRAGON</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">295 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="reflection" data-price="320">
+                    <img loading="lazy" src="reflection.png" alt="Reflection" class="shop-portrait">
+                    <h3>REFLECTION</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">320 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+                <div class="shop-item" data-character="wachi" data-price="430">
+                    <img loading="lazy" src="wachi.png" alt="Wachi" class="shop-portrait">
+                    <h3>WACHI</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">430 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="finn" data-price="120">
+                    <img loading="lazy" src="finland.png" alt="Finn" class="shop-portrait">
+                    <h3>FINN</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">120 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="tao" data-price="450">
+                    <img loading="lazy" src="tao.png" alt="Tao" class="shop-portrait">
+                    <h3>TAO</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">450 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="doctor" data-price="500">
+                    <img loading="lazy" src="doctor.png" alt="The Doctor" class="shop-portrait">
+                    <h3>THE DOCTOR</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">500 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="vice" data-price="199">
+                    <img loading="lazy" src="vice.png" alt="Vice" class="shop-portrait">
+                    <h3>VICE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">198.7 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="judgement" data-price="201">
+                    <img loading="lazy" src="judgement.png" alt="Judgement" class="shop-portrait">
+                    <h3>JUDGEMENT</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">201 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="p" data-price="410">
+                    <img loading="lazy" src="p.png" alt="P" class="shop-portrait">
+                    <h3>P</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">410 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="zero" data-price="333">
+                    <img loading="lazy" src="zero.png" alt="Zero" class="shop-portrait">
+                    <h3>ZERO</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">333 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="vesper" data-price="250">
+                    <img loading="lazy" src="vesper.png" alt="Vesper" class="shop-portrait">
+                    <h3>VESPER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">250 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="lavender" data-price="170">
+                    <img loading="lazy" src="lavender.png" alt="Lavender" class="shop-portrait">
+                    <h3>LAVENDER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">170 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="pete" data-price="210">
+                    <img loading="lazy" src="pete.png" alt="Pete" class="shop-portrait">
+                    <h3>PETE</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">210 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="william" data-price="230">
+                    <img loading="lazy" src="william.png" alt="William" class="shop-portrait">
+                    <h3>WILLIAM</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">230 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="emery" data-price="240">
+                    <img loading="lazy" src="emery.png" alt="Emery" class="shop-portrait">
+                    <h3>EMERY</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">240 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="harold" data-price="285">
+                    <img loading="lazy" src="harold.png" alt="Harold" class="shop-portrait">
+                    <h3>HAROLD</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">285 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="fossil" data-price="192">
+                    <img loading="lazy" src="fossil.png" alt="Fossil" class="shop-portrait">
+                    <h3>FOSSIL</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">192 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="xander" data-price="350">
+                    <img loading="lazy" src="xander.png" alt="Xander" class="shop-portrait">
+                    <h3>XANDER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">350 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="awareness" data-price="1000">
+                    <img loading="lazy" src="awareness.png" alt="Awareness" class="shop-portrait">
+                    <h3>AWARENESS</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">1000 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="drew" data-price="130">
+                    <img loading="lazy" src="drew.png" alt="Drew" class="shop-portrait">
+                    <h3>DREW</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">130 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="eternal" data-price="220">
+                    <img loading="lazy" src="eternal.png" alt="Eternal" class="shop-portrait">
+                    <h3>ETERNAL</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">220 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="libido" data-price="250">
+                    <img loading="lazy" src="libido.png" alt="Libido" class="shop-portrait">
+                    <h3>LIBIDO</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">250 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="ira" data-price="250">
+                    <img loading="lazy" src="ira.png" alt="Ira" class="shop-portrait">
+                    <h3>IRA</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">250 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="thalia" data-price="240">
+                    <img loading="lazy" src="thalia.png" alt="Thalia" class="shop-portrait">
+                    <h3>THALIA</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">240 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="zed" data-price="140">
+                    <img loading="lazy" src="zed.png" alt="Zed" class="shop-portrait">
+                    <h3>ZED</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">140 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="martial-artist" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="martial-artist.png" alt="Martial Artist" class="shop-portrait">
+                    <h3>MARTIAL ARTIST</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="ayako" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="ayako.png" alt="Ayako" class="shop-portrait">
+                    <h3>AYAKO</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="niyo" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="niyo.png" alt="Zelie" class="shop-portrait">
+                    <h3>ZELIE</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="feathers" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="feathers.png" alt="Feathers" class="shop-portrait">
+                    <h3>FEATHERS</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="broken" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="broken.png" alt="Broken" class="shop-portrait">
+                    <h3>BROKEN</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="cathy" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="cathy.png" alt="Cathy" class="shop-portrait">
+                    <h3>CATHY</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="goldie" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="goldie.png" alt="Goldie" class="shop-portrait">
+                    <h3>GOLDIE</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="alex" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="alex.png" alt="Alex" class="shop-portrait">
+                    <h3>ALEX</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="fyre" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="fyre.png" alt="Fyre" class="shop-portrait">
+                    <h3>FYRE</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="jaquavius" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="jaquavius.png" alt="Jaquavius" class="shop-portrait">
+                    <h3>JAQUAVIUS</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="UPRISER" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="upriser.png" alt="UPRISER" class="shop-portrait">
+                    <h3>UPRISER</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="michael" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="michael.png" alt="Michael" class="shop-portrait">
+                    <h3>MICHAEL</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+
+                
+                <div class="shop-item" data-character="panopticon" data-price="395">
+                    <img loading="lazy" src="panopticon.png" alt="Panopticon" class="shop-portrait">
+                    <h3>PANOPTICON</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">395 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="lephyr" data-price="357">
+                    <img loading="lazy" src="lephyr.png" alt="Lephyr" class="shop-portrait">
+                    <h3>LEPHYR</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">357 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="bai" data-price="170">
+                    <img loading="lazy" src="bai.png" alt="Bai" class="shop-portrait">
+                    <h3>BAI</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">170 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="claudicatio" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="claudicatio.png" alt="Claudicatio" class="shop-portrait">
+                    <h3>CLAUDICATIO</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+                 <div class="shop-item" data-character="oliver" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="oliver.png" alt="Oliver" class="shop-portrait">
+                    <h3>OLIVER</h3>
+                    <div class="level-display">DEATH</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                              </div>
+
+                <div class="shop-item" data-character="roden" data-price="444">
+                    <img loading="lazy" src="roden.png" alt="The Roden" class="shop-portrait">
+                    <h3>THE RODEN</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">444 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="reject" data-price="260">
+                    <img loading="lazy" src="reject.png" alt="Reject" class="shop-portrait">
+                    <h3>REJECT</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">260 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="savior" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="savior.png" alt="Savior" class="shop-portrait">
+                    <h3>SAVIOR</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="caldera" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="caldera.png" alt="Caldera" class="shop-portrait">
+                    <h3>CALDERA</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="venomae" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="venomae.png" alt="Venomae" class="shop-portrait">
+                    <h3>VENOMAE</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="split" data-price="450">
+                    <img loading="lazy" src="split.png" alt="Split" class="shop-portrait">
+                    <h3>SPLIT</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">450 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="navia" data-price="540">
+                    <img loading="lazy" src="navia.png" alt="Navia" class="shop-portrait">
+                    <h3>NAVIA</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">540 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="violet" data-price="320">
+                    <img loading="lazy" src="violet.png" alt="Violet" class="shop-portrait">
+                    <h3>VIOLET</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">320 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="myles" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="myles.png" alt="Myles" class="shop-portrait">
+                    <h3>MYLES</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                
+                <div class="shop-item" data-character="gloria" data-price="900" data-higher-plane="true">
+                    <img loading="lazy" src="gloria.png" alt="Gloria" class="shop-portrait">
+                    <h3>GLORIA</h3>
+                    <div class="level-display">Higher Plane</div>
+                    <div class="price">FEELING LUCKY?</div>
+                    <button class="buy-button">FEELING LUCKY?</button>
+                </div>
+
+                <div class="shop-item" data-character="detonator" data-price="280">
+                    <img loading="lazy" src="detonator.png" alt="Detonator" class="shop-portrait">
+                    <h3>DETONATOR</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">280 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+                <div class="shop-item" data-character="carter" data-price="280">
+                    <img loading="lazy" src="carter.png" alt="Carter" class="shop-portrait">
+                    <h3>CARTER</h3>
+                    <div class="level-display">Level 1</div>
+                    <div class="price">280 Credits</div>
+                    <button class="buy-button">BUY</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <div id="battle-screen" class="screen">
+        <div class="battle-ui">
+            <div class="player-section">
+                <div class="health-bar-container">
+                    <div class="shield-bar" id="player-shield-bar" hidden aria-label="Shield points">
+                        <div class="shield-fill" id="player-shield-fill"></div>
+                    </div>
+                    <span class="shield-text" id="player-shield-text" hidden></span>
+                    <div class="health-bar">
+                        <div class="health-fill" id="player-health"></div>
+                    </div>
+                    <span class="health-text">100/100</span>
+                </div>
+                <div class="character-display">
+                    <div class="sprite-stack">
+                        <img loading="lazy" id="player-ghost" class="battle-ghost" src="" alt="">
+                        <img loading="lazy" id="player-sprite" class="battle-sprite" src="" alt="Player">
+                    </div>
+                    <h3 id="player-name"></h3>
+                </div>
+            </div>
+
+            <div class="vs-text">VS</div>
+
+            <div class="enemy-section">
+                <div class="health-bar-container">
+                    <div class="health-bar">
+                        <div class="health-fill" id="enemy-health"></div>
+                    </div>
+                    <span class="health-text">100/100</span>
+                </div>
+                <div class="character-display">
+                    <img loading="lazy" id="enemy-sprite" class="battle-sprite" src="" alt="Enemy">
+                    <h3 id="enemy-name"></h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="ability-panel" class="ability-panel">
+            <h3>Choose Your Action</h3>
+            <div class="abilities-grid">
+                <button class="ability-btn" data-ability="0"></button>
+                <button class="ability-btn" data-ability="1"></button>
+                <button class="ability-btn" data-ability="2"></button>
+                <button class="ability-btn" data-ability="3"></button>
+                <button class="ability-btn" data-ability="4" hidden></button>
+                <button class="ability-btn" data-ability="5" hidden></button>
+            </div>
+            <button id="remember-action" class="remember-action-btn" type="button" hidden>REMEMBER</button>
+        </div>
+
+        <div id="battle-log" class="battle-log"></div>
+    </div>
+
+    <div id="remember-overlay" class="remember-overlay" aria-hidden="true">
+        <div class="remember-stage">
+            <img id="remember-finn" class="remember-finn" src="finn_remember.png" alt="Finn">
+            <img id="remember-helper" class="remember-helper" src="helper.gif" alt="">
+        </div>
+        <div class="remember-dialogue" aria-live="polite">
+            <div id="remember-line" class="remember-line"></div>
+            <div class="remember-continue" aria-hidden="true">▼</div>
+        </div>
+    </div>
+
+    <div id="target-lock-overlay" class="target-lock-overlay" role="dialog" aria-modal="true" aria-label="Target Lock quick-time event" hidden>
+        <div id="target-lock-timer" class="target-lock-timer" aria-live="polite">8.0</div>
+        <div class="target-lock-track" aria-label="Timing bar">
+            <div class="target-lock-zone"></div>
+            <div id="target-lock-cursor" class="target-lock-cursor"></div>
+        </div>
+        <button id="target-lock-fire" class="target-lock-fire" type="button">FIRE</button>
+    </div>
+    <div id="target-lock-feedback" class="target-lock-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <div id="swan-dive-overlay" class="swan-dive-overlay" role="dialog" aria-modal="true" aria-label="Swan Dive quick-time event" hidden>
+        <div class="swan-dive-title">SWAN DIVE</div>
+        <div id="swan-dive-signal" class="swan-dive-signal" aria-live="assertive">HOLD</div>
+        <button id="swan-dive-action" class="swan-dive-action" type="button">WAIT FOR THE FLARE</button>
+        <div class="swan-dive-hint">Press SPACE or tap when the flare appears</div>
+    </div>
+
+    
+    <img loading="lazy" id="preload-sunlight" src="sunlight.png" alt="" aria-hidden="true" style="width:0;height:0;position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;">
+
+
+
+
+    <script>
+    (function () {
+        if (window.__SECRET_EGG_ACTIVE__) return;
+
+        const overlay = document.getElementById('loading-overlay');
+        const pending = new Set(['modules', 'sprites', 'windowLoad']);
+        let removed = false;
+        const finish = () => {
+            if (removed || pending.size) return;
+            removed = true;
+            if (!overlay) return;
+            overlay.style.transition = 'opacity 380ms ease';
+            overlay.style.opacity = '0';
+            overlay.dataset.removed = '1';
+            setTimeout(() => overlay.remove(), 420);
+        };
+
+        // Recover completed route state without losing permanent unlocks.
+        try {
+            if (localStorage.getItem('unbrokenBoomRouteBeaten') === '1' && localStorage.getItem('unbrokenDetonatorEnding') === '1') {
+                const finalFlag = localStorage.getItem('finalFightCompleted');
+                const boomFlag = localStorage.getItem('unbrokenBoomRouteBeaten');
+                const hollowgreenSave = localStorage.getItem('hollowgreen_save');
+                const finnRememberUses = localStorage.getItem('finnRememberUses');
+                const finnHotelOnReload = localStorage.getItem('finnHotelOnReload');
+                const finnHotelUnlockValidated = localStorage.getItem('finnHotelUnlockValidated');
+                const finnHotelNightlightMessages = localStorage.getItem('finnHotelNightlightMessages');
+                localStorage.clear();
+                if (finalFlag !== null) localStorage.setItem('finalFightCompleted', finalFlag);
+                if (boomFlag !== null) localStorage.setItem('unbrokenBoomRouteBeaten', boomFlag);
+                if (hollowgreenSave !== null) localStorage.setItem('hollowgreen_save', hollowgreenSave);
+                if (finnRememberUses !== null) localStorage.setItem('finnRememberUses', finnRememberUses);
+                if (finnHotelOnReload !== null) localStorage.setItem('finnHotelOnReload', finnHotelOnReload);
+                if (finnHotelUnlockValidated !== null) localStorage.setItem('finnHotelUnlockValidated', finnHotelUnlockValidated);
+                if (finnHotelNightlightMessages !== null) localStorage.setItem('finnHotelNightlightMessages', finnHotelNightlightMessages);
+            }
+        } catch (e) {}
+
+        let finnHotelMode = false;
+        try {
+            const finnPhonePermanentlyClosed = localStorage.getItem('finnPhonePermanentlyClosed') === '1';
+            if (finnPhonePermanentlyClosed) {
+                localStorage.removeItem('finnHotelOnReload');
+                localStorage.removeItem('finnHotelUnlockValidated');
+            }
+            finnHotelMode = !finnPhonePermanentlyClosed &&
+                localStorage.getItem('finnHotelOnReload') === '1' &&
+                localStorage.getItem('finnHotelUnlockValidated') === '1';
+            if (!finnHotelMode) localStorage.removeItem('finnHotelOnReload');
+        } catch (e) {}
+        if (finnHotelMode) document.documentElement.classList.add('finn-hotel-mode');
+        const modules = finnHotelMode ? ['finn-hotel.js'] : ['game.js', 'bio.js', 'effectshow.js', 'FINDME.js', 'helper-monologue.js'];
+        try {
+            if (!finnHotelMode && localStorage.getItem('unbrokenDetonatorEnding') === '1') modules.push('boom-route.js');
+        } catch (e) {}
+        let modulesLeft = modules.length;
+        modules.forEach(path => {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = path;
+            script.addEventListener('load', () => {
+                modulesLeft -= 1;
+                if (!modulesLeft) { pending.delete('modules'); finish(); }
+            }, { once: true });
+            script.addEventListener('error', () => {
+                console.error('Unable to load game module:', path);
+                modulesLeft -= 1;
+                if (!modulesLeft) { pending.delete('modules'); finish(); }
+            }, { once: true });
+            document.body.appendChild(script);
+        });
+
+        const spriteTimer = setInterval(() => {
+            const promise = window.__spritesPreloadPromise;
+            if (!promise || typeof promise.then !== 'function') return;
+            clearInterval(spriteTimer);
+            Promise.resolve(promise).catch(() => {}).then(() => {
+                pending.delete('sprites');
+                finish();
+            });
+        }, 120);
+        window.addEventListener('load', () => {
+            pending.delete('windowLoad');
+            finish();
+        }, { once: true });
+        if (document.readyState === 'complete') {
+            pending.delete('windowLoad');
+            finish();
+        }
+        setTimeout(() => {
+            pending.clear();
+            finish();
+        }, 10000);
+    })();
+    </script>
+
+    <script>
+    (function(){
+        function base64ToBits(b64) {
+            let bits = '';
+            for (let i = 0; i < b64.length; i++) {
+                const code = b64.charCodeAt(i);
+                bits += code.toString(2).padStart(8, '0');
+            }
+            return bits;
+        }
+        function bitsToBase64(bits) {
+            // normalize input to only 0/1 chars
+            bits = String(bits).replace(/[^01]/g, '');
+            if (!bits || bits.length % 8 !== 0) {
+                throw new Error('Invalid bits length');
+            }
+
+            // Convert every 8 bits to a byte (character)
+            let byteStr = '';
+            for (let i = 0; i < bits.length; i += 8) {
+                const byte = bits.slice(i, i + 8);
+                byteStr += String.fromCharCode(parseInt(byte, 2));
+            }
+
+            // Now base64-encode the binary string.
+            // Use btoa which expects a binary string where each char code is a byte (0..255).
+            // Return the base64 string so callers can atob() it if needed.
+            try {
+                return btoa(byteStr);
+            } catch (e) {
+                // In environments where btoa may throw for high-char codes, fallback to a safe encoder
+                let binary = '';
+                for (let i = 0; i < byteStr.length; i++) {
+                    binary += String.fromCharCode(byteStr.charCodeAt(i) & 0xff);
+                }
+                return btoa(binary);
+            }
+        }
+
+        function decodePastedSave(input) {
+            input = String(input || '');
+            const trimmed = input.trim();
+
+            if ((trimmed.startsWith('{') && trimmed.endsWith('}')) || (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
+                return trimmed;
+            }
+
+            try {
+                if (/^[01\s]+$/.test(trimmed) && trimmed.replace(/\s/g,'').length % 8 === 0) {
+                    const b64FromBits = bitsToBase64(trimmed.replace(/\s/g,''));
+                    try {
+                        const json = atob(b64FromBits);
+                        JSON.parse(json);
+                        return json;
+                    } catch (e) {
+                        try {
+                            JSON.parse(b64FromBits);
+                            return b64FromBits;
+                        } catch (ee) { /* fallthrough */ }
+                    }
+                }
+
+                try {
+                    const dec = atob(trimmed);
+                    JSON.parse(dec);
+                    return dec;
+                } catch (e) { /* not base64-decoded JSON */ }
+            } catch (e) { /* ignore */ }
+
+            const onlyBits = trimmed.replace(/[^01]/g, '');
+            if (onlyBits.length >= 8) {
+                const padded = onlyBits.padEnd(Math.ceil(onlyBits.length/8)*8, '0');
+                try {
+                    const b64FromBits = bitsToBase64(padded);
+                    const dec = atob(b64FromBits);
+                    JSON.parse(dec);
+                    return dec;
+                } catch (e) { /* ignore */ }
+            }
+
+            throw new Error('Could not decode pasted data');
+        }
+
+        const copyBtn = document.getElementById('copy-save-btn');
+        const restoreBtn = document.getElementById('restore-save-btn');
+        const msg = document.getElementById('update-save-msg');
+
+        function showTempMessage(text, timeout=2200){
+            if(!msg) return;
+            msg.textContent = text;
+            msg.style.display = 'block';
+            setTimeout(()=>{ msg.style.display = 'none'; }, timeout);
+        }
+
+        function getSaveJsonString() {
+            try {
+                const raw = localStorage.getItem('unbrokenSave');
+                if (raw && raw.length > 0) return raw;
+            } catch (e){}
+            return JSON.stringify({ credits:0, unlockedCharacters:[], purchasedCharacters:[], characterLevels:{} });
+        }
+
+        function refreshRestoreVisibility() {
+            let hasSave = false;
+            try {
+                const s = localStorage.getItem('unbrokenSave');
+                hasSave = !!s;
+            } catch (e) { hasSave = false; }
+
+            if (!restoreBtn) return;
+
+            // If a save already exists, offer a "REWRITE DATA" action (overwrite current save).
+            // If no save exists, offer "RESTORE OLD DATA" (import from external bits/base64/JSON).
+            if (hasSave) {
+                restoreBtn.textContent = 'REWRITE DATA';
+                restoreBtn.style.display = 'inline-block';
+            } else {
+                restoreBtn.textContent = 'RESTORE OLD DATA';
+                restoreBtn.style.display = 'inline-block';
+            }
+        }
+
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    const json = getSaveJsonString();
+                    const b64 = btoa(json);
+                    const bits = base64ToBits(b64);
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(bits);
+                        showTempMessage('Save data copied to clipboard (bits).');
+                        copyBtn.textContent = 'COPIED';
+                        setTimeout(()=> copyBtn.textContent = 'COPY SAVE DATA', 1400);
+                        refreshRestoreVisibility();
+                        return;
+                    } else {
+                        const did = window.prompt('Copy the following save-bits string (CTRL/CMD+C):', bits);
+                        if (did !== null) {
+                            showTempMessage('If you pasted it somewhere, good — saved to clipboard (fallback).');
+                        }
+                    }
+                } catch (e) {
+                    console.error('Copy failed', e);
+                    showTempMessage('Copy failed.');
+                }
+            });
+        }
+
+        if (restoreBtn) {
+            restoreBtn.addEventListener('click', async () => {
+                try {
+                    const pasted = window.prompt('Paste your save data here (bits / base64 / JSON):');
+                    if (!pasted) return;
+                    let decodedJson;
+                    try {
+                        decodedJson = decodePastedSave(pasted);
+                    } catch (err) {
+                        alert('Could not decode the pasted data. Make sure you pasted the bits string or a base64/JSON export.');
+                        return;
+                    }
+
+                    let parsed;
+                    try {
+                        parsed = JSON.parse(decodedJson);
+                    } catch (err) {
+                        alert('Decoded data is not valid JSON.');
+                        return;
+                    }
+
+                    try {
+                        localStorage.setItem('unbrokenSave', JSON.stringify(parsed));
+                    } catch (e) {
+                        alert('Failed to save data to localStorage.');
+                        return;
+                    }
+
+                    showTempMessage('Save restored successfully! Reloading...');
+                    setTimeout(()=> location.reload(), 650);
+                } catch (e) {
+                    console.error('Restore failed', e);
+                    alert('Restore failed unexpectedly.');
+                }
+            });
+        }
+
+        try { refreshRestoreVisibility(); } catch (e) {}
+        window.addEventListener('storage', function(e){
+            if (e.key === 'unbrokenSave') refreshRestoreVisibility();
+        });
+    })();
+    </script>
+
+    <script>
+    (function(){
+        // Ensure the judgement font used by The Best Song is loaded
+        try {
+            if (!document.getElementById('music-list-judgement-font')) {
+                const s = document.createElement('style');
+                s.id = 'music-list-judgement-font';
+                s.textContent = "@font-face{font-family:'judgement-font';src:url('judgement.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap;}";
+                document.head.appendChild(s);
+            }
+        } catch (e) {}
+        // Map data-src (file names) to motif labels
+        const motifs = {
+            "Call Of A Lensar.mp3": "Motifs: Lensar A",
+            "Call Of The Star.mp3": "Motifs: Lensar A, Lensar B, Starlight’s Jingle",
+            "Night Sky.mp3": "Motifs: Nightlight’s Jingle, Lensar B",
+            "OLD FRIEND.mp3": "Motifs: Starlight’s Jingle",
+            "One Side In Two Different Coins.mp3": "Motifs: Sunlight's Jingle, Moonlight's Jingle A, Duality",
+            "Two Best Friends.mp3": "Motifs: Sunlight's Jingle",
+            "House Arrest.mp3": "Motifs: Moonlight's Jingle A",
+            "Moonshine.mp3": "Motifs: Moonlight's Jingle A",
+            "The Call Of The Moon.mp3": "Motifs: Moonlight's Jingle A, Moonlight's Jingle B",
+            "Spare Them The Rod (4).mp3": "Motifs: Moonlight's Jingle B, Steellight's Jingle",
+            "Spare Them The Rod (Alt).mp3": "Motifs: Steellight's Jingle, Nightlight's Jingle",
+            "A Promise.mp3": "Motifs: Nightlight's Jingle",
+            "Fallen Angel.mp3": "Motifs: Fallen Angel",
+            "Back Again.mp3": "Motifs: Anticipation, Fallen Angel, Duality",
+            "Make Your Mark.mp3": "Motifs: Make Your Mark, Freedom",
+            "Diagraphephobia.mp3": "Motifs: Make Your Mark",
+            "Freedom.mp3": "Motifs: Freedom",
+            "Darkness Constricts Me.mp3": "Motifs: Freedom",
+            "Anticipation (4).mp3": "Motifs: Anticipation",
+            "Anticipation (Luna Mix).mp3": "Motifs: Anticipation, Sunlight's Jingle, Moonlight's Jingle A",
+            "Can You Feel It_.mp3": "Motifs: Can You Feel It",
+            "Forever Mine.mp3": "Motifs: Nightlight's Jingle",
+            "Redemption.mp3": "This song was scrapped because I didn't like it, but it'll come back in a future update!",
+            "Mother's Calling.mp3": "Motifs: Anticipation, Can You Feel It",
+            "SAY MY NAME.mp3": "Motifs: Freedom",
+            "You're A Star.mp3": "Motifs: Freedom, Burn In Despair!",
+            "Who Dares To Shine So Bright.mp3": "Motifs: Burn In Despair!",
+            "'Till The Void Do Us Part.mp3": "Motifs: Sunlight's Jingle, Moonlight's Jingle A",
+            "FAHHHH.mp3": "Motifs: Curiosity",
+            "Pizza Time.mp3": "Motifs: Curiosity",
+            "Irredeemable Little Monster.mp3": "Motifs: Sunlight's Jingle",
+            "Constellation.mp3": "Motifs: Curiosity, Freedom",
+            "Thorn to Be.mp3": "Motifs: Curiosity",
+            "OTHERWORLDLY.mp3": "Motifs: Moonlight's Jingle B",
+            "Her.mp3": "Motifs: Her Theme",
+            "Gaze Into The Sun.mp3": "Motifs: Sunlight's Jingle, Her Theme",
+            "Will Of Our Own.mp3": "Motifs: Moonlight's Jingle A, Curiosity, Her Theme",
+            "Wish You Were Here.mp3": "Motifs: Sunlight's Jingle, Moonlight's Jingle A, Steellight's Jingle, Dominance",
+            "SICK BEATS.mp3": "Motifs: Curiosity",
+            "Tsundere Thrashing.mp3": "Motifs: Nightlight's Jingle, Duality, Dominance, Curiosity",
+            "Our Dream.mp3": "Motifs: Curiosity, Nightlight's Jingle, Dominance",
+            "The Best Song.mp3": "Motifs: none"
+        };
+
+        // Helper to create motif label element
+        function createMotifEl(text) {
+            const el = document.createElement('div');
+            el.className = 'music-motif';
+            // inline styles to avoid requiring CSS file changes
+            el.style.fontSize = '0.78rem';
+            el.style.color = '#FFA500';
+            el.style.marginTop = '0.2rem';
+            el.style.fontWeight = '700';
+            el.style.letterSpacing = '0.04em';
+            el.textContent = text;
+            return el;
+        }
+
+        // When DOM ready (or immediately if already ready), append motif labels
+        function applyMotifs() {
+            const list = document.getElementById('music-list');
+            if (!list) return;
+            const items = Array.from(list.querySelectorAll('.music-item'));
+            items.forEach(item => {
+                // Resolve the current label first so existing labels are refreshed too.
+                const btn = item.querySelector('.play-music');
+                const src = btn ? btn.dataset.src : null;
+                const label = (src && motifs[src]) ? motifs[src] : 'Motifs: none';
+                const existingMotif = item.querySelector('.music-motif');
+                if (existingMotif) {
+                    existingMotif.textContent = label;
+                    return;
+                }
+                // append label inside the left side container if present, else append at end of item
+                // many items use a simple structure: left div then play button; find the left div (first child text container)
+                let container = item.querySelector('div') || item;
+                // append motif element
+                const motifEl = createMotifEl(label);
+                // ensure motif is visually below the track name
+                container.appendChild(motifEl);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyMotifs);
+        } else {
+            applyMotifs();
+        }
+    })();
+    </script>
+    <script>
+    (function(){
+        // Gate the Stainless Steel play button behind blocker.txt: if the
+        // blocker is present, ignore clicks and do not import stainless.js.
+        function initStainlessLauncher() {
+            const item = document.getElementById('stainless-item');
+            if (!item) return;
+            const btn = item.querySelector('button');
+            if (!btn) return;
+
+            // Prevent attaching multiple listeners
+            if (btn.dataset.stainlessAttached === '1') return;
+            btn.dataset.stainlessAttached = '1';
+
+            btn.addEventListener('click', async (e) => {
+                // If button is disabled, ignore
+                if (btn.disabled) return;
+                // If blocker.txt is present, do not start the minigame.
+                try {
+                    const resp = await fetch('blocker.txt', { method: 'HEAD' });
+                    if (resp && resp.ok) return;
+                } catch (err) { /* blocker absent — allow */ }
+                try {
+                    const mod = await import(new URL('stainless.js', document.baseURI));
+                    if (mod && typeof mod.default === 'function') {
+                        // call the exported default to start the overlay
+                        mod.default();
+                    }
+                } catch (err) {
+                    console.error('Failed to load stainless.js', err);
+                    // fallback: simple inline prompt
+                    const ok = confirm("Start Stainless Steel minigame? (This should open a full-screen prompt.)");
+                    if (!ok) return;
+                    // mark confirmation persistently as best-effort fallback
+                    try {
+                        localStorage.setItem('stainlessConfirmed', 'true');
+                        if (window.gameState) window.gameState.stainlessConfirmed = true;
+                        alert('Confirmed (fallback). Use The Knight in battle.');
+                        location.reload();
+                    } catch (e) { /* ignore */ }
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStainlessLauncher);
+        } else {
+            initStainlessLauncher();
+        }
+    })();
+    </script>
+
+    <script>
+    // Debug enemy chooser removed to disable developer debug panel creation.
+    </script>
+
+    
+    <script>
+    (function(){
+        // Poll for delete_void activation and call game's stopMusicForVoid if present.
+        // Lightweight and defensive so it won't error if game.js hasn't registered the function yet.
+        let lastActive = false;
+        setInterval(() => {
+            try {
+                const active = !!window.__VOID_ACTIVE__;
+                if (active && !lastActive) {
+                    try {
+                        if (typeof window.stopMusicForVoid === 'function') {
+                            window.stopMusicForVoid();
+                        }
+                    } catch (e) {
+                        console.error('Error calling stopMusicForVoid', e);
+                    }
+                }
+                lastActive = active;
+            } catch (e) {
+                lastActive = false;
+            }
+        }, 300);
+    })();
+    </script>
+
+    <script>
+        if (!window.__SECRET_EGG_ACTIVE__) import(new URL('bughandler.js', document.baseURI));
+    </script>
+  <script src="music-sort.js" defer></script>
+  <script src="music-library.js" defer></script>
   <script>
-    const display = document.querySelector("#countdown");
-    const deadline = new Date("2026-12-31T00:00:00");
-
-    function updateCountdown() {
-      const remaining = deadline.getTime() - Date.now();
-
-      if (remaining <= 0) {
-        display.textContent = "Please wait.";
-        clearInterval(timer);
-        return;
-      }
-
-      const totalSeconds = Math.floor(remaining / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      display.textContent =
-        `${days}:${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-  </script>
+(function(){
+    if (window.__SECRET_EGG_ACTIVE__ || location.href.indexOf('unbroken-2') !== -1) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/gh/TheSunlight2010/check102@main/test.js';
+    document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
