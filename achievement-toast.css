@@ -1,0 +1,53 @@
+.achievement-unlock-toast {
+  --toast-gold: #ffd84a;
+  position: fixed;
+  z-index: 24000;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(370px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 13px 17px 13px 13px;
+  border: 1px solid rgba(255, 220, 103, .78);
+  border-radius: 12px;
+  color: #fff8df;
+  background: linear-gradient(120deg, rgba(35, 25, 14, .98), rgba(12, 12, 17, .97) 72%);
+  box-shadow: 0 8px 35px rgba(0,0,0,.6), 0 0 22px rgba(255,197,43,.28), inset 0 0 16px rgba(255,213,77,.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(28px, 12px) scale(.94);
+  transition: opacity .28s ease, transform .38s cubic-bezier(.18,.85,.28,1);
+  overflow: visible;
+}
+.achievement-unlock-toast.is-visible { opacity: 1; transform: translate(0, 0) scale(1); }
+.achievement-unlock-toast.is-leaving { opacity: 0; transform: translate(22px, 8px) scale(.96); }
+.achievement-toast-image { width: 62px; height: 62px; flex: 0 0 62px; object-fit: contain; border-radius: 7px; background: rgba(0,0,0,.35); box-shadow: 0 0 14px rgba(255,211,64,.22); }
+.achievement-toast-copy { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.achievement-toast-label { color: var(--toast-gold); font: 800 .67rem Orbitron, monospace; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 9px rgba(255,207,48,.4); }
+.achievement-toast-name { color: #fff; font: 900 .92rem Orbitron, monospace; line-height: 1.3; overflow-wrap: anywhere; text-shadow: 0 1px 9px rgba(255,209,71,.32); }
+.achievement-toast-sparks { position: absolute; z-index: 1; inset: -13px; overflow: visible; pointer-events: none; }
+.achievement-toast-sparks i {
+  position: absolute;
+  right: 30px; bottom: 30px;
+  width: 3px; height: 10px; border-radius: 3px;
+  background: linear-gradient(to bottom, #fffbd0, #ffc72d 70%, transparent);
+  box-shadow: 0 0 8px #ffd84a;
+  opacity: 0;
+  transform: rotate(var(--spark-angle)) translateY(0) scale(.5);
+}
+.achievement-unlock-toast.is-visible .achievement-toast-sparks i { animation: achievement-spark .85s ease-out var(--spark-delay) 2; }
+@keyframes achievement-spark {
+  0% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(0) scale(.35); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(-42px) scale(.8); }
+}
+@media (max-width: 480px) {
+  .achievement-unlock-toast { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: min(350px, calc(100vw - 24px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-unlock-toast { transition: opacity .2s ease; transform: none; }
+  .achievement-unlock-toast.is-visible { transform: none; }
+  .achievement-unlock-toast.is-visible .achievement-toast-sparks i { animation-duration: .2s; }
+}
