@@ -1,0 +1,630 @@
+
+html.finn-hotel-mode #finn-hotel-root {
+  background:
+    radial-gradient(ellipse at 50% 68%, rgba(87, 96, 119, .24), transparent 32%),
+    radial-gradient(ellipse at 50% 43%, #252832 0%, #13151b 42%, #07080c 78%);
+}
+
+html.finn-hotel-mode #finn-hotel-frame {
+  height: calc(100vh - 38px);
+  max-height: 780px;
+  height: min(780px, calc(100vh - 38px));
+  height: min(780px, calc(100dvh - 38px));
+  max-width: min(94vw, 420px);
+  padding: 8px;
+  border: 1px solid rgba(228, 231, 240, .55);
+  border-radius: clamp(42px, 8vw, 56px);
+  background:
+    linear-gradient(112deg, rgba(255,255,255,.76), transparent 3.5%, transparent 96%, rgba(255,255,255,.42)),
+    linear-gradient(135deg, #72757d 0%, #282a31 8%, #0b0c10 20%, #35373e 48%, #111217 78%, #777982 100%);
+  box-shadow:
+    0 38px 90px rgba(0,0,0,.82),
+    0 10px 26px rgba(0,0,0,.62),
+    0 0 0 1px rgba(255,255,255,.24),
+    inset 0 0 0 1px rgba(255,255,255,.24),
+    inset 0 0 0 3px rgba(0,0,0,.72),
+    inset 2px 0 3px rgba(255,255,255,.2);
+  transform: perspective(1200px) rotateY(-1.4deg);
+  isolation: isolate;
+}
+
+
+html.finn-hotel-mode #finn-hotel-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -4px;
+  top: 17%;
+  width: 3px;
+  height: 12%;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg,#090a0e,#9b9da3 48%,#292a30);
+  box-shadow: 0 -43px 0 -0.2px #55575e, 0 -43px 2px rgba(255,255,255,.16);
+}
+html.finn-hotel-mode #finn-hotel-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -4px;
+  top: 22%;
+  width: 3px;
+  height: 15%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg,#292a30,#a1a3a9 52%,#090a0e);
+  box-shadow: 0 0 2px rgba(255,255,255,.2);
+}
+
+html.finn-hotel-mode .phone-screen {
+  position: relative;
+  z-index: 1;
+  border-radius: clamp(34px, 7vw, 48px);
+  background: #101521;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 22px rgba(0,0,0,.22);
+  isolation: isolate;
+}
+html.finn-hotel-mode .phone-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  top:0; right:0; bottom:0; left:0;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.055) 12%, transparent 29%, transparent 73%, rgba(255,255,255,.035) 100%);
+  mix-blend-mode: screen;
+}
+html.finn-hotel-mode .phone-status {
+  height: 42px;
+  padding: 13px 21px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+html.finn-hotel-mode .status-time { font-weight: 700; letter-spacing: -.015em; }
+html.finn-hotel-mode .status-icons { display:flex; align-items:center; gap:4px; height:14px; }
+html.finn-hotel-mode .status-icons svg { display:block; color:#fff; }
+html.finn-hotel-mode .status-signal { width:16px; height:13px; }
+html.finn-hotel-mode .status-wifi { width:15px; height:13px; }
+html.finn-hotel-mode .status-battery { width:23px; height:13px; }
+html.finn-hotel-mode .phone-notch {
+  top: 8px;
+  width: 92px;
+  height: 26px;
+  border-radius: 18px;
+  background: linear-gradient(180deg,#030406,#090a0e 65%,#111216);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08);
+}
+html.finn-hotel-mode .phone-home-button {
+  bottom: 8px;
+  width: 92px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 2px rgba(255,255,255,.7);
+}
+
+html.finn-hotel-mode .page-home {
+  padding: 76px 22px 45px;
+  background:
+    radial-gradient(ellipse at 74% 22%, rgba(150,164,203,.24), transparent 31%),
+    radial-gradient(ellipse at 25% 70%, rgba(83,116,162,.21), transparent 39%),
+    linear-gradient(155deg,#34465a 0%,#1a273b 48%,#141522 100%);
+}
+html.finn-hotel-mode .home-heading { margin-bottom: 30px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+html.finn-hotel-mode .home-date { font-size: 10px; letter-spacing: .15em; }
+html.finn-hotel-mode .phone-title { font-size: clamp(25px, 7vw, 31px); font-weight: 680; }
+html.finn-hotel-mode .app-grid { row-gap: 23px; column-gap: 14px; }
+html.finn-hotel-mode .app-icon {
+  position: relative;
+  overflow: hidden;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: transparent;
+  box-shadow: 0 7px 15px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.36), inset 0 -1px rgba(0,0,0,.12);
+}
+html.finn-hotel-mode .app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+html.finn-hotel-mode .app-icon::after { display: none; }
+html.finn-hotel-mode .app-icon::after {
+  content: "";
+  position: absolute;
+  top:0; right:0; bottom:52%; left:0;
+  inset: 0 0 48%;
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0));
+}
+html.finn-hotel-mode .icon-messages { background:linear-gradient(155deg,#58ed8a,#0d9d49); }
+html.finn-hotel-mode .icon-google { font-size:31px; }
+html.finn-hotel-mode .icon-photos { font-size:29px; }
+html.finn-hotel-mode .icon-camera { font-size:27px; }
+html.finn-hotel-mode .icon-maps { font-size:25px; }
+html.finn-hotel-mode .icon-settings { font-size:27px; }
+html.finn-hotel-mode .app-name { font-size:10px; }
+html.finn-hotel-mode .messages-header {
+  height: 62px;
+  padding: 18px 16px 9px;
+  background: rgba(248,248,251,.96);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+html.finn-hotel-mode .messages-title { font-size:21px; }
+html.finn-hotel-mode .conversation-list { height:calc(100% - 62px); }
+html.finn-hotel-mode .conversation-row { min-height:60px; gap:11px; padding:7px 13px; }
+html.finn-hotel-mode .contact-avatar { flex-basis:44px; width:44px; min-width:44px; max-width:44px; height:44px; }
+html.finn-hotel-mode .conversation-name { font-size:13px; }
+html.finn-hotel-mode .conversation-preview { font-size:9px; }
+html.finn-hotel-mode .conversation-time { font-size:9px; }
+html.finn-hotel-mode .thread-header { flex-basis:66px; }
+html.finn-hotel-mode .thread-back { left:12px; font-size:12px; }
+html.finn-hotel-mode .small-avatar { flex-basis:28px; width:28px; min-width:28px; max-width:28px; height:28px; }
+html.finn-hotel-mode .thread-name { font-size:11px; }
+html.finn-hotel-mode .thread-subtitle { font-size:8px; }
+html.finn-hotel-mode .message-history { gap:10px; padding:12px 14px; }
+html.finn-hotel-mode .message-bubble { padding:10px 13px; border-radius:18px; font-size:12px; }
+html.finn-hotel-mode .thread-date, html.finn-hotel-mode .thread-caption { font-size:9px; }
+html.finn-hotel-mode .messages-close {
+  width: 58px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1684f8;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+html.finn-hotel-mode .messages-title { flex: 1; text-align: center; }
+html.finn-hotel-mode .conversation-unread .conversation-name { font-weight: 750; }
+html.finn-hotel-mode .conversation-unread-preview { color: #373941; font-weight: 650; }
+html.finn-hotel-mode .conversation-unread .conversation-time { color: #1684f8; font-weight: 700; }
+html.finn-hotel-mode .conversation-unread .conversation-time::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 1px 0;
+  border-radius: 50%;
+  background: #1684f8;
+}
+html.finn-hotel-mode .messages-badge {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(255,255,255,.9);
+  border-radius: 99px;
+  background: #ff3b30;
+  color: #fff;
+  font: 700 11px/15px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+html.finn-hotel-mode .phone-notification {
+  position: absolute;
+  z-index: 12;
+  top: 51px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 61px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 17px;
+  background: rgba(247,247,250,.91);
+  color: #17171b;
+  text-align: left;
+  font: inherit;
+  box-shadow: 0 8px 24px rgba(0,0,0,.26);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  animation: phone-notification-in .28s cubic-bezier(.2,.8,.25,1) both;
+  cursor: pointer;
+}
+html.finn-hotel-mode .notification-avatar {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #a0a4af;
+}
+html.finn-hotel-mode .notification-avatar img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+html.finn-hotel-mode .notification-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:3px; }
+html.finn-hotel-mode .notification-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+html.finn-hotel-mode .notification-heading strong { font-size:12px; }
+html.finn-hotel-mode .notification-app-label { color:#85858d; font-size:8px; font-weight:700; letter-spacing:.05em; }
+html.finn-hotel-mode .notification-message { font-size:11px; }
+html.finn-hotel-mode .notification-time { align-self:flex-start; color:#85858d; font-size:9px; }
+html.finn-hotel-mode .thread-today-date { flex:0 0 auto; margin:2px 0 0; }
+@keyframes phone-notification-in { from { opacity:0; transform:translateY(-12px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+@media (max-height: 560px) {
+  html.finn-hotel-mode #finn-hotel-frame { height: min(94vh, calc(100vh - 16px)); height: min(94dvh, calc(100dvh - 16px)); }
+  html.finn-hotel-mode .page-home { padding-top: 58px; }
+  html.finn-hotel-mode .home-heading { margin-bottom: 16px; }
+  html.finn-hotel-mode .app-grid { row-gap: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.finn-hotel-mode #finn-hotel-frame { transform:none; }
+}
+
+
+
+html.finn-hotel-mode .page-unbroken {
+  padding: 0; overflow: hidden; color: #effaff;
+  background: radial-gradient(ellipse at 50% 36%, rgba(60,180,255,.34), transparent 38%), radial-gradient(ellipse at 50% 110%, rgba(16,77,207,.46), transparent 54%), linear-gradient(160deg, #061a38 0%, #07112b 48%, #030914 100%);
+}
+html.finn-hotel-mode .unbroken-screen {
+  position: relative; display: flex; height: 100%; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; padding: 52px 24px 42px; overflow: hidden; isolation: isolate; text-align: center;
+}
+html.finn-hotel-mode .unbroken-screen::before, html.finn-hotel-mode .unbroken-screen::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+html.finn-hotel-mode .unbroken-screen::before { top:13%; right:8%; bottom:13%; left:8%; inset: 13% 8%; border: 1px solid rgba(111,206,255,.16); border-radius: 28px; box-shadow: inset 0 0 42px rgba(29,131,255,.08), 0 0 50px rgba(25,118,255,.08); }
+html.finn-hotel-mode .unbroken-screen::after { width: 220px; height: 220px; border: 1px solid rgba(100,193,255,.12); border-radius: 50%; box-shadow: 0 0 0 18px rgba(54,145,255,.025), 0 0 0 42px rgba(54,145,255,.025); }
+html.finn-hotel-mode .unbroken-emblem { width: 94px; height: 94px; margin-bottom: 28px; overflow: hidden; border: 1px solid rgba(186,236,255,.65); border-radius: 27px; background: #1269dc; box-shadow: 0 0 24px rgba(53,161,255,.58), 0 14px 38px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.56); }
+html.finn-hotel-mode .unbroken-emblem img { width:100%; height:100%; object-fit:cover; display:block; }
+html.finn-hotel-mode .unbroken-kicker { color: #8fcfff; font-size: 9px; font-weight: 750; letter-spacing: .22em; }
+html.finn-hotel-mode .unbroken-wordmark { margin: 12px 0 14px; color: #fff; font-size: clamp(25px, 8vw, 34px); font-weight: 900; letter-spacing: .1em; text-shadow: 0 0 22px rgba(77,178,255,.78), 0 3px 20px rgba(0,0,0,.5); }
+html.finn-hotel-mode .unbroken-rule { width: 100px; height: 2px; margin-bottom: 16px; background: linear-gradient(90deg, transparent, #67caff, transparent); box-shadow: 0 0 12px #2f9dff; }
+html.finn-hotel-mode .unbroken-status { margin-bottom: 54px; color: #a5dcff; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+html.finn-hotel-mode .unbroken-fight { width: min(220px, 100%); min-height: 48px; border: 1px solid rgba(207,243,255,.92); border-radius: 14px; color: #fff; background: linear-gradient(180deg, #38b8ff, #1262df 65%, #0842bb); box-shadow: 0 0 22px rgba(44,159,255,.48), inset 0 1px rgba(255,255,255,.52), 0 9px 20px rgba(0,0,0,.38); font: 800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; letter-spacing: .2em; text-shadow: 0 1px 3px rgba(0,31,91,.75); cursor: pointer; }
+html.finn-hotel-mode .unbroken-fight:active { transform: translateY(1px); filter: brightness(.94); }
+
+
+
+
+html.finn-hotel-mode .unbroken-emblem { width: 62px; height: 62px; margin-bottom: 23px; border-radius: 18px; }
+html.finn-hotel-mode .unbroken-wordmark { display: flex; justify-content: center; gap: .045em; margin: 0 0 9px; font-size: 1rem; letter-spacing: 0; text-shadow: none; }
+html.finn-hotel-mode .unbroken-letter { display: inline-block; color: #e8f8ff; font-family: 'Orbitron', monospace; font-size: clamp(1.55rem, 7.1vw, 2.15rem); font-weight: 900; animation: phone-unbroken-glow 2s ease-in-out infinite alternate; }
+html.finn-hotel-mode .unbroken-subtitle { margin: 0 0 28px; color: #b6e7ff; font-family: 'Orbitron', monospace; font-size: 9px; letter-spacing: .09em; text-shadow: 0 0 10px rgba(79,183,255,.5); }
+html.finn-hotel-mode .unbroken-fight { width: auto; min-width: 160px; min-height: 43px; padding: 11px 24px; border: 0; border-radius: 8px; color: #03172f; background: linear-gradient(45deg, #55d7ff, #1689ff); box-shadow: 0 0 20px rgba(37,161,255,.55); font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700; letter-spacing: .12rem; text-shadow: none; transition: all .2s ease; }
+html.finn-hotel-mode .unbroken-fight:hover { transform: scale(1.03); box-shadow: 0 0 30px rgba(67,181,255,.8); }
+@keyframes phone-unbroken-glow {
+  from { text-shadow: 0 0 6px #63c9ff, 0 0 14px #269dff, 0 0 28px rgba(22,112,255,.9); }
+  to { text-shadow: 0 0 3px #b8eeff, 0 0 8px #51bcff, 0 0 16px rgba(36,151,255,.75); }
+}
+
+
+html.finn-hotel-mode .page-virus {
+  display: flex; align-items: center; justify-content: center; padding: 42px 0 25px; overflow: hidden;
+  color: #eaf7ff;
+  background: radial-gradient(ellipse at 50% 40%, rgba(19,105,195,.25), transparent 48%), linear-gradient(155deg,#030d1c,#06152a 55%,#020711);
+}
+html.finn-hotel-mode .virus-loader, html.finn-hotel-mode .virus-dialogue, html.finn-hotel-mode .virus-instructions {
+  display: flex; width: 100%; height: 100%; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; padding: 28px 24px; text-align: center;
+}
+html.finn-hotel-mode .virus-loader-status {
+  margin-bottom: 24px; color: #a8e5ff; font: 800 12px/1.5 'Orbitron',monospace; letter-spacing: .13em; text-shadow: 0 0 12px rgba(45,164,255,.8);
+}
+html.finn-hotel-mode .virus-loader-percent { margin-bottom: 8px; color: #d8f3ff; font: 700 10px/1 'Orbitron',monospace; letter-spacing: .08em; }
+html.finn-hotel-mode .virus-loader-track { width: min(240px, 100%); height: 8px; overflow: hidden; border: 1px solid rgba(106,196,255,.7); border-radius: 99px; background: rgba(2,11,25,.9); box-shadow: 0 0 16px rgba(27,132,255,.18), inset 0 1px 3px rgba(0,0,0,.8); }
+html.finn-hotel-mode .virus-loader-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#1f78ff,#6deaff); box-shadow: 0 0 15px #37baff; transition: width .12s linear; }
+html.finn-hotel-mode .virus-loader-caption { margin-top: 11px; color: rgba(171,214,240,.58); font: 600 7px/1.4 'Orbitron',monospace; letter-spacing: .13em; }
+html.finn-hotel-mode .virus-dialogue-line { max-width: 100%; color: #eaf7ff; font: 700 clamp(12px,3.8vw,17px)/1.55 'Orbitron',monospace; letter-spacing: .025em; text-shadow: 0 0 12px rgba(51,167,255,.62); opacity: 0; transition: opacity 160ms linear; overflow-wrap: anywhere; }
+html.finn-hotel-mode .virus-instructions { gap: 28px; }
+html.finn-hotel-mode .virus-instructions-copy { max-width: 280px; color: #fff; white-space: pre-line; text-align: left; font: 600 clamp(9px,2.75vw,12px)/1.9 'Orbitron',monospace; letter-spacing: .015em; text-shadow: 0 1px 5px rgba(0,0,0,.6); }
+html.finn-hotel-mode .virus-ok-button { min-width: 84px; padding: 9px 20px; border: 1px solid rgba(184,229,255,.9); border-radius: 8px; color: #04152a; background: linear-gradient(45deg,#61dfff,#238dff); box-shadow: 0 0 17px rgba(38,150,255,.45); font: 700 11px 'Orbitron',monospace; letter-spacing: .1em; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { html.finn-hotel-mode .virus-loader-fill { transition: none; } }
+
+
+html.finn-hotel-mode .page-battle { display: flex; padding: 42px 10px 25px; overflow: hidden; color:#f3f9ff; background: radial-gradient(ellipse at 50% 34%,rgba(26,116,221,.25),transparent 48%),linear-gradient(160deg,#050d1b,#08142a 60%,#030812); }
+html.finn-hotel-mode .virus-battle { display:flex; width:100%; min-height:0; flex:1; flex-direction:column; gap:10px; box-sizing:border-box; font-family:'Orbitron',monospace; }
+html.finn-hotel-mode .battle-titlebar { flex:0 0 auto; text-align:center; }
+html.finn-hotel-mode .battle-song-label { color:#7ed9ff; font-size:7px; font-weight:700; letter-spacing:.2em; text-shadow:0 0 10px rgba(67,176,255,.8); }
+html.finn-hotel-mode .battle-title { margin:5px 0 0; color:#f5fbff; font-size:clamp(10px,3vw,13px); font-weight:900; letter-spacing:.06em; text-shadow:0 0 12px rgba(49,151,255,.58); }
+html.finn-hotel-mode .battle-arena { display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; gap:8px; }
+html.finn-hotel-mode .battle-side { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:flex-end; padding:8px 6px 10px; border:1px solid rgba(105,170,230,.26); border-radius:13px; background:linear-gradient(180deg,rgba(23,62,111,.5),rgba(5,15,31,.84)); box-shadow:inset 0 0 20px rgba(41,125,218,.08); }
+html.finn-hotel-mode .battle-name { min-height:21px; color:#c5eaff; font-size:8px; font-weight:800; letter-spacing:.07em; text-align:center; }
+html.finn-hotel-mode .battle-sprite { display:block; width:100%; height:clamp(105px,25vh,178px); object-fit:contain; object-position:center bottom; margin:auto 0 6px; filter:drop-shadow(0 8px 8px rgba(0,0,0,.42)); }
+html.finn-hotel-mode .battle-hp-text { width:100%; margin:0 0 5px; color:#dceeff; font-size:7px; font-weight:700; letter-spacing:.04em; text-align:left; }
+html.finn-hotel-mode .battle-hp-track { width:100%; height:7px; overflow:hidden; border:1px solid rgba(213,235,255,.48); border-radius:20px; background:#101b2b; }
+html.finn-hotel-mode .battle-hp-fill { width:100%; height:100%; border-radius:inherit; transition:width .28s ease; }
+html.finn-hotel-mode .battle-player-fill { background:linear-gradient(90deg,#2ebfff,#73f0ff); box-shadow:0 0 10px #3bc5ff; }
+html.finn-hotel-mode .battle-enemy-fill { background:linear-gradient(90deg,#1c76ff,#66bdff); box-shadow:0 0 10px #2387ff; }
+html.finn-hotel-mode .battle-actions { display:grid; flex:0 0 auto; grid-template-columns:1fr 1fr; gap:7px; }
+html.finn-hotel-mode .battle-action { min-height:39px; padding:7px 4px; border:1px solid rgba(99,187,255,.57); border-radius:8px; color:#ecf9ff; background:linear-gradient(150deg,rgba(29,113,197,.8),rgba(8,39,81,.94)); box-shadow:0 0 10px rgba(16,117,228,.16),inset 0 1px rgba(255,255,255,.1); font:700 7px/1.2 'Orbitron',monospace; letter-spacing:.035em; cursor:pointer; }
+html.finn-hotel-mode .battle-action:active:not(:disabled) { transform:translateY(1px); filter:brightness(1.2); }
+html.finn-hotel-mode .battle-action:disabled { opacity:.45; cursor:default; }
+html.finn-hotel-mode .battle-heal-action { border-color:rgba(150,213,255,.8); background:linear-gradient(150deg,rgba(65,147,221,.84),rgba(20,66,128,.97)); }
+@media(max-height:620px) { html.finn-hotel-mode .virus-battle { gap:6px; } html.finn-hotel-mode .battle-sprite { height:clamp(82px,20vh,125px); } html.finn-hotel-mode .battle-action { min-height:34px; } }
+
+
+html.finn-hotel-mode .page-battle {
+  display:flex; padding:46px 12px 27px; overflow:hidden; color:#fff7d3;
+  background:radial-gradient(ellipse at 50% 34%,rgba(255,183,32,.15),transparent 48%),linear-gradient(160deg,#100d07,#080807 60%,#030303);
+}
+html.finn-hotel-mode .virus-battle { gap:9px; }
+html.finn-hotel-mode .battle-song-label { color:#FFD700; text-shadow:0 0 10px rgba(255,215,0,.55); }
+html.finn-hotel-mode .battle-title { color:#fff2bd; text-shadow:0 0 12px rgba(255,178,0,.4); }
+html.finn-hotel-mode .battle-arena { position:relative; grid-template-columns:1fr 1fr; gap:9px; }
+html.finn-hotel-mode .battle-side {
+  justify-content:flex-start; padding:9px 8px 8px; border:1.5px solid rgba(255,215,0,.7); border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,215,0,.08),rgba(0,0,0,.78));
+  box-shadow:0 0 15px rgba(255,176,0,.12),inset 0 0 18px rgba(255,215,0,.035);
+}
+html.finn-hotel-mode .battle-name { min-height:18px; color:#FFD700; font-size:clamp(7px,2.1vw,9px); letter-spacing:.07em; }
+html.finn-hotel-mode .battle-hp-text { margin:2px 0 5px; color:#fff3c7; font-size:7px; }
+html.finn-hotel-mode .battle-hp-track { height:9px; border:1.5px solid #FFD700; border-radius:8px; background:rgba(255,255,255,.06); }
+html.finn-hotel-mode .battle-player-fill { background:linear-gradient(90deg,#FFD700,#FFA500); box-shadow:0 0 8px rgba(255,193,0,.5); }
+html.finn-hotel-mode .battle-enemy-fill { background:linear-gradient(90deg,#FFA500,#FFD700); box-shadow:0 0 8px rgba(255,193,0,.5); }
+html.finn-hotel-mode .battle-sprite { height:clamp(100px,22vh,170px); margin:9px 0 0; filter:drop-shadow(0 0 12px rgba(255,215,0,.28)); }
+html.finn-hotel-mode .battle-vs {
+  position:absolute; z-index:2; top:52%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center;
+  width:30px; height:30px; border:1.5px solid #FFD700; border-radius:50%; color:#FFD700;
+  background:#100d07; font:900 9px 'Orbitron',monospace; text-shadow:0 0 10px #FFD700; box-shadow:0 0 14px rgba(255,215,0,.4);
+}
+html.finn-hotel-mode .battle-actions { gap:7px; padding:9px; border:1.5px solid rgba(255,215,0,.75); border-radius:10px; background:rgba(255,215,0,.055); }
+html.finn-hotel-mode .page-battle .battle-action {
+  min-height:43px; padding:7px 5px; border:1.5px solid #FFD700; border-radius:8px; color:#FFD700;
+  background:rgba(255,215,0,.12); box-shadow:inset 0 0 10px rgba(255,215,0,.04);
+  font:700 clamp(6px,1.8vw,8px)/1.25 'Orbitron',monospace; letter-spacing:.035em; text-transform:uppercase;
+}
+html.finn-hotel-mode .page-battle .battle-action:hover:not(:disabled) { background:rgba(255,215,0,.22); transform:scale(1.025); }
+html.finn-hotel-mode .page-battle .battle-action:disabled { opacity:.46; }
+html.finn-hotel-mode .page-battle .battle-heal-action { border-color:rgba(80,230,140,.9); color:#e9ffef; background:linear-gradient(180deg,rgba(140,255,170,.08),rgba(80,230,140,.04)); }
+@media(max-height:620px) {
+  html.finn-hotel-mode .page-battle { padding-top:40px; padding-bottom:23px; }
+  html.finn-hotel-mode .battle-sprite { height:clamp(76px,17vh,118px); }
+  html.finn-hotel-mode .battle-vs { top:50%; }
+  html.finn-hotel-mode .page-battle .battle-action { min-height:35px; }
+}
+
+
+html.finn-hotel-mode .battle-arena {
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:2px;
+}
+html.finn-hotel-mode .battle-side {
+  flex:1 1 0; width:100%; box-sizing:border-box; align-items:center; justify-content:flex-start;
+  padding:5px 10px; border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+html.finn-hotel-mode .battle-player { order:1; }
+html.finn-hotel-mode .battle-vs {
+  position:relative; top:auto; left:auto; transform:none; order:2; flex:0 0 27px;
+  width:27px; height:27px; margin:0; border-color:rgba(255,215,0,.68); background:#0c0a06;
+}
+html.finn-hotel-mode .battle-enemy { order:3; }
+html.finn-hotel-mode .battle-name { min-height:16px; }
+html.finn-hotel-mode .battle-hp-text { width:min(250px,82%); }
+html.finn-hotel-mode .battle-hp-track { width:min(250px,82%); }
+html.finn-hotel-mode .battle-sprite {
+  width:clamp(88px,24vw,132px); height:clamp(88px,15vh,126px); max-width:100%; margin:4px 0 0;
+}
+@media(max-height:620px) {
+  html.finn-hotel-mode .battle-sprite { height:clamp(72px,13vh,96px); }
+}
+
+
+html.finn-hotel-mode .virus-battle { position:relative; gap:7px; }
+html.finn-hotel-mode .battle-close-button {
+  position:absolute; z-index:5; top:0; right:0; display:grid; place-items:center;
+  width:27px; height:27px; padding:0; border:1px solid rgba(255,215,0,.8); border-radius:50%;
+  color:#FFD700; background:rgba(0,0,0,.72); font:700 18px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  cursor:pointer; box-shadow:0 0 10px rgba(255,215,0,.18);
+}
+html.finn-hotel-mode .battle-close-button:hover { background:rgba(255,215,0,.16); }
+html.finn-hotel-mode .battle-vs {
+  position:relative; top:auto; left:auto; transform:none; flex:0 0 auto;
+  width:auto; height:auto; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none;
+  color:#FFD700; font:900 clamp(1rem,6vw,2rem) 'Orbitron',monospace;
+  text-shadow:0 0 18px #FFD700; animation:pulse 1s ease-in-out infinite;
+}
+html.finn-hotel-mode .battle-side {
+  flex:0 0 auto; width:100%; min-height:0; align-items:center; justify-content:flex-start;
+  padding:0 8px; border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+html.finn-hotel-mode .battle-hp-text { width:clamp(100px,42vw,220px); margin:0 0 4px; font-size:8px; }
+html.finn-hotel-mode .battle-hp-track { width:clamp(100px,42vw,220px); height:12px; }
+html.finn-hotel-mode .battle-sprite {
+  width:clamp(56px,18vw,110px); height:clamp(56px,18vw,110px); max-height:16vh; margin:4px 0 0;
+}
+html.finn-hotel-mode .battle-name { min-height:0; margin-top:2px; font-size:8px; }
+html.finn-hotel-mode .battle-ability-panel {
+  order:4; flex:0 0 auto; width:100%; box-sizing:border-box; padding:8px; border:1.5px solid #FFD700;
+  border-radius:10px; background:rgba(255,215,0,.06);
+}
+html.finn-hotel-mode .battle-actions-heading {
+  margin:0 0 7px; color:#FFD700; font:800 9px 'Orbitron',monospace; text-align:center; letter-spacing:.05em;
+}
+html.finn-hotel-mode .battle-actions { gap:6px; padding:0; border:0; border-radius:0; background:transparent; }
+html.finn-hotel-mode .page-battle .battle-action {
+  min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  padding:6px 5px; font-size:8px; line-height:1.2;
+}
+html.finn-hotel-mode .battle-action-name { font-weight:900; }
+html.finn-hotel-mode .battle-action-damage { color:#FFA500; font:700 7px/1.2 'Orbitron',monospace; letter-spacing:.04em; }
+@media(max-height:620px) {
+  html.finn-hotel-mode .battle-sprite { width:clamp(48px,15vw,82px); height:clamp(48px,15vw,82px); }
+  html.finn-hotel-mode .page-battle .battle-action { min-height:49px; }
+}
+
+
+
+html.finn-hotel-mode .virus-battle { position:relative; }
+html.finn-hotel-mode .poppup-anomaly-meter {
+  position:relative; z-index:6; flex:0 0 27px; width:calc(100% - 34px); height:27px; margin-right:34px; display:grid;
+  grid-template-columns:auto minmax(36px,1fr) auto; align-items:center; gap:6px;
+  padding:0 6px; box-sizing:border-box; border:1px solid rgba(255,215,0,.5); border-radius:5px;
+  background:rgba(15,12,4,.9); color:#ffe58a; font:700 6px/1 Orbitron,monospace; letter-spacing:.06em;
+}
+html.finn-hotel-mode .poppup-anomaly-label { white-space:nowrap; }
+html.finn-hotel-mode .poppup-anomaly-track { height:7px; overflow:hidden; border:1px solid #b08b20; border-radius:6px; background:#1b1607; }
+html.finn-hotel-mode .poppup-anomaly-fill { width:0; height:100%; background:linear-gradient(90deg,#ffb21d,#ff4b22); box-shadow:0 0 7px #ff8b20; transition:width .2s ease; }
+html.finn-hotel-mode .poppup-anomaly-meter.is-danger .poppup-anomaly-fill { background:#ff2929; box-shadow:0 0 9px #ff3434; }
+html.finn-hotel-mode .poppup-anomaly-value { min-width:21px; text-align:right; color:#fff; font-size:7px; }
+.poppup-window {
+  position:fixed; z-index:29000; max-width:calc(100vw - 20px); box-sizing:border-box;
+  overflow:hidden; border:2px solid; border-color:#fff #404040 #404040 #fff;
+  background:#ece9d8; color:#111; box-shadow:3px 4px 14px rgba(0,0,0,.62);
+  font:13px Tahoma,Arial,sans-serif; animation:poppup-show .12s ease-out both;
+}
+.poppup-titlebar { height:25px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:2px 3px 2px 8px; box-sizing:border-box; color:#fff;
+  background:linear-gradient(90deg,#0754a7,#2c8add); font-weight:700; font-size:12px; }
+.poppup-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.poppup-close { width:20px; height:19px; flex:0 0 20px; padding:0; border:1px solid; border-color:#fff #4b4b4b #4b4b4b #fff;
+  color:#111; background:#d6d2c5; font:bold 16px/15px Arial,sans-serif; cursor:pointer; }
+.poppup-close:active { border-color:#4b4b4b #fff #fff #4b4b4b; }
+.poppup-body { min-height:82px; display:flex; align-items:center; gap:15px; padding:14px 16px; box-sizing:border-box; }
+.poppup-icon { width:42px; height:42px; flex:0 0 42px; object-fit:contain; image-rendering:auto; }
+.poppup-message { font:12px/1.5 Tahoma,Arial,sans-serif; color:#161616; }
+@keyframes poppup-show { from { opacity:0; transform:scale(.93); } to { opacity:1; transform:scale(1); } }
+@media (prefers-reduced-motion:reduce) { .poppup-window { animation:none; } }
+
+
+html.finn-hotel-mode .page-google {
+  display:flex; align-items:center; justify-content:center; overflow:hidden; padding:42px 24px 32px;
+  background:#fff; color:#4285f4; font-family:Arial,Helvetica,sans-serif;
+}
+html.finn-hotel-mode .phone-screen.google-active { background:#fff; }
+html.finn-hotel-mode .phone-screen.google-active::after { display:none; }
+html.finn-hotel-mode .phone-screen.google-active .phone-status { color:#5f6368; }
+html.finn-hotel-mode .phone-screen.google-active .status-icons { color:#5f6368; }
+html.finn-hotel-mode .phone-screen.google-active .phone-home-button { background:#4b4b4b; }
+.google-loading-page { width:min(100%,330px); display:flex; flex-direction:column; align-items:center; gap:15px; text-align:center; }
+.google-loading-title { color:#4285f4; font:700 12px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.1em; }
+.google-loading-track { width:100%; height:8px; overflow:hidden; border:1px solid #b9d2fb; border-radius:8px; background:#edf3ff; box-sizing:border-box; }
+.google-loading-fill { width:0; height:100%; background:#4285f4; transition:width .18s linear; }
+.google-loading-value { color:#4285f4; font:600 12px/1 Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
+.google-loading-stop { min-width:92px; margin-top:10px; padding:9px 22px; border:0; border-radius:4px; background:#4285f4; color:#fff; font:700 12px Arial,Helvetica,sans-serif; letter-spacing:.1em; cursor:pointer; box-shadow:0 2px 5px rgba(66,133,244,.25); }
+.google-loading-stop:active { background:#2b6ed2; transform:translateY(1px); }
+
+
+html.finn-hotel-mode .google-app.google-anomaly-active { position:relative; }
+html.finn-hotel-mode .icon-google.google-anomaly-active {
+  overflow:hidden;
+  isolation:isolate;
+  filter:saturate(1.8) contrast(1.22);
+  box-shadow:0 0 0 2px #ff315a,0 0 9px 4px rgba(255,35,102,.82),0 0 23px rgba(0,225,255,.7);
+  animation:google-icon-jolt .24s steps(2,end) infinite,google-icon-color .7s steps(2,end) infinite;
+}
+html.finn-hotel-mode .icon-google.google-anomaly-active img { position:relative; z-index:2; animation:google-image-flash .5s steps(2,end) infinite; }
+html.finn-hotel-mode .icon-google.google-anomaly-active::before,
+html.finn-hotel-mode .icon-google.google-anomaly-active::after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:0; right:0; bottom:0; left:0;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background-image:url('google.webp');
+  background-size:cover;
+  background-position:center;
+  mix-blend-mode:screen;
+}
+html.finn-hotel-mode .icon-google.google-anomaly-active::before {
+  opacity:.95;
+  filter:brightness(1.5) sepia(1) hue-rotate(285deg) saturate(5);
+  -webkit-clip-path:polygon(0 9%,100% 9%,100% 28%,0 28%,0 41%,100% 41%,100% 47%,0 47%,0 72%,100% 72%,100% 81%,0 81%); clip-path:polygon(0 9%,100% 9%,100% 28%,0 28%,0 41%,100% 41%,100% 47%,0 47%,0 72%,100% 72%,100% 81%,0 81%);
+  animation:google-slice-left .19s steps(2,end) infinite;
+}
+html.finn-hotel-mode .icon-google.google-anomaly-active::after {
+  opacity:.9;
+  filter:brightness(1.7) hue-rotate(135deg) saturate(4);
+  -webkit-clip-path:polygon(0 0,100% 0,100% 7%,0 7%,0 32%,100% 32%,100% 39%,0 39%,0 56%,100% 56%,100% 66%,0 66%,0 87%,100% 87%,100% 100%,0 100%); clip-path:polygon(0 0,100% 0,100% 7%,0 7%,0 32%,100% 32%,100% 39%,0 39%,0 56%,100% 56%,100% 66%,0 66%,0 87%,100% 87%,100% 100%,0 100%);
+  animation:google-slice-right .27s steps(2,end) infinite;
+}
+@keyframes google-slice-left {
+  0%,100% { transform:translate(-3px,1px) skewX(-3deg); }
+  35% { transform:translate(5px,-1px) skewX(7deg); }
+  65% { transform:translate(-1px,2px); }
+}
+@keyframes google-slice-right {
+  0%,100% { transform:translate(4px,-1px); }
+  42% { transform:translate(-5px,1px) skewX(5deg); }
+  76% { transform:translate(2px,0); }
+}
+@keyframes google-icon-jolt {
+  0%,100% { transform:translate(0,0) rotate(0); }
+  30% { transform:translate(-1px,1px) rotate(-1deg); }
+  60% { transform:translate(1px,-1px) rotate(1deg); }
+}
+@keyframes google-icon-color {
+  0%,100% { filter:saturate(1.8) contrast(1.22); }
+  50% { filter:saturate(3.5) contrast(1.5) hue-rotate(32deg); }
+}
+@keyframes google-image-flash {
+  0%,100% { opacity:1; }
+  50% { opacity:.58; }
+}
+
+html.finn-hotel-mode .page-photos { display:flex; flex-direction:column; overflow:hidden; padding:48px 0 25px; background:#f5f5f7; color:#17171b; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.photos-page { min-height:0; }
+.photos-toolbar { position:relative; z-index:1; flex:0 0 38px; display:flex; align-items:center; justify-content:flex-end; padding:0 14px; background:rgba(248,248,251,.96); border-bottom:1px solid rgba(60,60,67,.12); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+html.finn-hotel-mode .photos-toolbar button.photos-delete-button { width:auto; min-width:0; min-height:32px; margin:0; padding:0 2px; border:0; border-radius:0; color:#ff3b30 !important; background:transparent; font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; text-align:right; white-space:nowrap; cursor:pointer; }
+html.finn-hotel-mode .photos-toolbar button.photos-delete-button:active { color:#d92d25 !important; background:transparent; }
+.photos-toolbar-title { position:absolute; left:50%; margin:0; transform:translateX(-50%); color:#17171b; font-size:13px; font-weight:650; }
+.photos-scroller { min-height:0; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; }
+.photos-header { padding:12px 16px 7px; background:#f5f5f7; }
+.photos-title { margin:0; font-size:27px; line-height:1.1; letter-spacing:-.045em; font-weight:750; }
+.photos-count { margin-top:3px; color:#85858d; font-size:11px; }
+.photos-section-heading { margin-top:16px; padding-bottom:6px; color:#17171b; font-size:12px; font-weight:650; }
+.photos-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; padding:0 2px 4px; }
+.photos-tile { aspect-ratio:1; min-width:0; overflow:hidden; background:#dedee2; }
+.photos-tile img { display:block; width:100%; height:100%; object-fit:cover; }
+@supports not (aspect-ratio: 1 / 1) {
+  .photos-tile { position:relative; height:auto; padding-top:100%; }
+  .photos-tile img { position:absolute; top:0; right:0; bottom:0; left:0; }
+}
+.photos-tabbar { flex:0 0 43px; display:flex; justify-content:space-around; align-items:center; padding:3px 8px 0; background:rgba(248,248,251,.97); border-top:1px solid rgba(60,60,67,.14); }
+.photos-tab { min-width:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#85858d; }
+.photos-tab-icon { font:18px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.photos-tab-label { font-size:7px; line-height:1; }
+.photos-tab-selected { color:#1684f8; }
+.photos-tab-selected .photos-tab-label { font-weight:650; }
+
+html.finn-hotel-mode .icon-photos.photos-anomaly-active { overflow:hidden; isolation:isolate; filter:saturate(1.8) contrast(1.22); box-shadow:0 0 0 2px #ff315a,0 0 9px 4px rgba(255,35,102,.82),0 0 23px rgba(0,225,255,.7); animation:google-icon-jolt .24s steps(2,end) infinite,google-icon-color .7s steps(2,end) infinite; }
+html.finn-hotel-mode .icon-photos.photos-anomaly-active img { position:relative; z-index:2; animation:google-image-flash .5s steps(2,end) infinite; }
+html.finn-hotel-mode .icon-photos.photos-anomaly-active::before,
+html.finn-hotel-mode .icon-photos.photos-anomaly-active::after { content:""; position:absolute; z-index:3; top:0; right:0; bottom:0; left:0; inset:0; pointer-events:none; border-radius:inherit; background-image:url('photos.jpg'); background-size:cover; background-position:center; mix-blend-mode:screen; }
+html.finn-hotel-mode .icon-photos.photos-anomaly-active::before { opacity:.95; filter:brightness(1.5) sepia(1) hue-rotate(285deg) saturate(5); -webkit-clip-path:polygon(0 9%,100% 9%,100% 28%,0 28%,0 41%,100% 41%,100% 47%,0 47%,0 72%,100% 72%,100% 81%,0 81%); clip-path:polygon(0 9%,100% 9%,100% 28%,0 28%,0 41%,100% 41%,100% 47%,0 47%,0 72%,100% 72%,100% 81%,0 81%); animation:google-slice-left .19s steps(2,end) infinite; }
+html.finn-hotel-mode .icon-photos.photos-anomaly-active::after { opacity:.9; filter:brightness(1.7) hue-rotate(135deg) saturate(4); -webkit-clip-path:polygon(0 0,100% 0,100% 7%,0 7%,0 32%,100% 32%,100% 39%,0 39%,0 56%,100% 56%,100% 66%,0 66%,0 87%,100% 87%,100% 100%,0 100%); clip-path:polygon(0 0,100% 0,100% 7%,0 7%,0 32%,100% 32%,100% 39%,0 39%,0 56%,100% 56%,100% 66%,0 66%,0 87%,100% 87%,100% 100%,0 100%); animation:google-slice-right .27s steps(2,end) infinite; }
+@media (prefers-reduced-motion:reduce) {
+  html.finn-hotel-mode .icon-photos.photos-anomaly-active,
+  html.finn-hotel-mode .icon-photos.photos-anomaly-active::before,
+  html.finn-hotel-mode .icon-photos.photos-anomaly-active::after,
+  html.finn-hotel-mode .icon-photos.photos-anomaly-active img { animation:none; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html.finn-hotel-mode .icon-google.google-anomaly-active,
+  html.finn-hotel-mode .icon-google.google-anomaly-active::before,
+  html.finn-hotel-mode .icon-google.google-anomaly-active::after,
+  html.finn-hotel-mode .icon-google.google-anomaly-active img { animation:none; }
+  html.finn-hotel-mode .icon-google.google-anomaly-active { filter:saturate(2.6) contrast(1.35); }
+}
+@supports not (aspect-ratio: 1 / 1) {
+  html.finn-hotel-mode #finn-hotel-frame {
+    width:min(365.625px,94vw,calc(46.875vh - 17.8125px));
+    height:min(780px,calc(100vh - 38px),200vw);
+  }
+  @media(max-height:560px) {
+    html.finn-hotel-mode #finn-hotel-frame {
+      width:min(365.625px,94vw,calc(44.0625vh));
+      height:min(94vh,calc(100vh - 16px),200vw);
+    }
+  }
+}
+
+
+html.finn-hotel-mode .finn-phone-ending {
+  position:absolute; z-index:30; top:0; right:0; bottom:0; left:0; inset:0; display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; padding:32px 24px; border-radius:inherit; overflow:hidden;
+  background:#000; color:#4b9cff; font:500 clamp(13px,3.8vw,17px)/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;
+  text-shadow:0 0 13px rgba(32,129,255,.35);
+}
+.finn-phone-ending-copy { width:100%; display:flex; flex-direction:column; gap:15px; }
+.finn-phone-ending-line { min-height:1.65em; overflow-wrap:anywhere; }
+@media(prefers-reduced-motion:reduce) { html.finn-hotel-mode .finn-phone-ending { text-shadow:none; } }
+
+

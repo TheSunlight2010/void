@@ -1,0 +1,82 @@
+
+.finn-retry-screen {
+  position: absolute;
+  z-index: 2147483647;
+  top:0; right:0; bottom:0; left:0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #248cff;
+  animation: finn-retry-appear .18s steps(3, end) both;
+}
+.finn-retry-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.finn-retry-title {
+  color: #248cff;
+  font: 900 clamp(32px, 9vw, 58px)/1 'Courier New', monospace;
+  letter-spacing: .12em;
+  text-shadow: 3px 0 #0751bf, -3px 0 #0751bf, 0 3px #0751bf, 0 -3px #0751bf, 0 0 18px rgba(23,112,255,.7);
+  image-rendering: pixelated;
+}
+.finn-retry-button {
+  min-width: 110px;
+  padding: 12px 26px;
+  border: 2px solid #167cff;
+  border-radius: 0;
+  color: #65adff;
+  background: #030814;
+  box-shadow: 4px 4px 0 #06449c, 0 0 16px rgba(22,124,255,.25);
+  font: 800 15px/1 'Courier New', monospace;
+  letter-spacing: .16em;
+  cursor: pointer;
+}
+.finn-retry-button:hover, .finn-retry-button:focus-visible {
+  color: #fff;
+  background: #08265a;
+  outline: 2px solid #65adff;
+  outline-offset: 4px;
+}
+@keyframes finn-retry-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finn-retry-screen { animation: none; }
+}
+
+
+.finn-anomaly-alert {
+  position: absolute;
+  z-index: 1000;
+  top: 42px;
+  left: 12px;
+  right: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 201, 86, .9);
+  border-left: 4px solid #ffb52e;
+  border-radius: 8px;
+  color: #fff3cf;
+  background: linear-gradient(135deg, rgba(88, 54, 4, .97), rgba(34, 25, 11, .98));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55), 0 0 18px rgba(255, 175, 32, .24);
+  font-family: 'Orbitron', 'Courier New', monospace;
+  animation: finn-anomaly-in .2s ease-out both;
+}
+.finn-anomaly-alert-heading {
+  color: #ffc44d;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+.finn-anomaly-alert-message {
+  margin-top: 5px;
+  color: #fff7e6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+@keyframes finn-anomaly-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
