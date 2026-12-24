@@ -1,0 +1,185 @@
+.complex-tarot-overlay,
+.complex-hanged-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 26050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    background: #000;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    overflow: auto;
+}
+.complex-tarot-overlay[hidden],
+.complex-hanged-overlay[hidden] { display: none !important; }
+.complex-tarot-inner {
+    width: min(1080px, 100%);
+    min-height: min(92vh, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.6vh, 16px);
+}
+.complex-score-sprite {
+    width: clamp(110px, 17vh, 190px);
+    height: clamp(120px, 25vh, 250px);
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity .75s ease, transform .75s ease;
+}
+.complex-score-sprite.leaving { opacity: 0; transform: translateY(-12px) scale(.94); }
+.complex-tarot-prompt {
+    color: #dcecff;
+    background: linear-gradient(to bottom, #a9c9ff 0%, #fff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 900;
+    font-size: clamp(1.05rem, 3vw, 1.65rem);
+    text-align: center;
+    text-shadow: 0 0 18px rgba(129,174,255,.24);
+}
+.complex-tarot-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(7px, 2vw, 18px);
+    width: min(900px, 100%);
+    align-items: stretch;
+}
+.complex-tarot-cards.single-result {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+}
+.complex-tarot-cards.single-result > .complex-tarot-card {
+    width: min(100%, 260px);
+}
+.complex-tarot-card {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #ffe783;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    transition: transform .18s ease, filter .18s ease;
+}
+.complex-tarot-card:hover,
+.complex-tarot-card:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 13px rgba(255,214,70,.45)); outline: none; }
+.complex-tarot-art {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: 9px;
+    box-shadow: 0 5px 26px rgba(255,215,0,.11);
+}
+.complex-tarot-name { font-weight: 900; font-size: clamp(.6rem, 1.5vw, .95rem); line-height: 1.15; }
+.complex-tarot-description {
+    color: #ffd94d;
+    font-size: clamp(.52rem, 1.18vw, .76rem);
+    line-height: 1.3;
+    max-width: 30ch;
+}
+.complex-tarot-farewell {
+    color: #dcecff;
+    background: linear-gradient(to bottom, #a9c9ff 0%, #fff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+}
+.complex-hanged-panel {
+    width: min(500px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: clamp(18px, 5vw, 34px);
+    border: 1px solid rgba(255,215,0,.55);
+    border-radius: 16px;
+    background: radial-gradient(ellipse at top, rgba(96,57,133,.2), #050307 70%);
+    box-shadow: 0 0 45px rgba(171,119,225,.12);
+}
+.complex-hanged-title { color: #ffd94d; font-weight: 900; letter-spacing: .12em; font-size: clamp(1.1rem, 4vw, 1.8rem); }
+.complex-hanged-meter {
+    width: 100%; height: 44px; position: relative; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.6); border-radius: 9px;
+    background: linear-gradient(90deg, rgba(226,82,82,.62) 0%, rgba(226,82,82,.62) 25%, rgba(255,210,80,.72) 35%, rgba(89,219,164,.92) 35%, rgba(89,219,164,.92) 65%, rgba(255,210,80,.72) 75%, rgba(226,82,82,.62) 75%, rgba(226,82,82,.62) 100%);
+}
+.complex-hanged-safe { position:absolute; left:42%; width:16%; top:0; bottom:0; border-left:2px solid #fff; border-right:2px solid #fff; box-shadow:0 0 15px rgba(255,255,255,.7); }
+.complex-hanged-marker { position:absolute; top:3px; bottom:3px; left:0%; width:6px; border-radius:4px; background:#fff; box-shadow:0 0 9px #fff,0 0 18px #fff; transform:translateX(-50%); }
+.complex-hanged-action { min-width:190px; min-height:48px; font-weight:900; }
+.complex-hanged-hint { color:#c8b8d9; text-align:center; font-size:.82rem; line-height:1.4; }
+@media (max-height: 650px) {
+    .complex-tarot-inner { min-height: 96vh; gap: 6px; }
+    .complex-score-sprite { height: 18vh; width: 13vh; }
+    .complex-tarot-art { max-height: 48vh; }
+}
+@media (max-width: 430px) {
+    .complex-tarot-inner { min-height: 96vh; }
+    .complex-tarot-cards { gap: 5px; }
+    .complex-tarot-card { gap: 5px; }
+    .complex-tarot-description { font-size: clamp(.48rem, 2.2vw, .64rem); }
+}
+
+
+/* Doppel secret battle */
+#battle-screen.doppel-hidden-hp .enemy-section .health-bar,
+#battle-screen.doppel-hidden-hp .enemy-section .health-text { visibility: hidden !important; }
+.ability-btn.doppel-minigame-btn { background: linear-gradient(135deg,#9d32d5,#54128b) !important; border-color:#d9a5ff !important; color:#fff !important; box-shadow:0 0 18px #a33ee888,inset 0 0 12px #ffffff18; }
+.ability-btn.doppel-minigame-btn:not(:disabled):hover { transform:translateY(-2px); filter:brightness(1.2); }
+.doppel-shake { animation:doppel-rattle .48s ease-in-out; filter:drop-shadow(0 0 12px #a5ef9a); }
+@keyframes doppel-rattle { 0%,100%{transform:translateX(0)} 14%{transform:translateX(-7px) rotate(-1deg)} 30%{transform:translateX(7px) rotate(1deg)} 48%{transform:translateX(-5px)} 66%{transform:translateX(5px)} 82%{transform:translateX(-2px)} }
+.doppel-minigame-overlay,.doppel-event-overlay { position:fixed; inset:0; z-index:28020; display:grid; place-items:center; background:#050307ed; color:white; font-family:'Orbitron',monospace; padding:20px; }
+.doppel-minigame-card { width:min(520px,94vw); min-height:300px; padding:28px; border:1px solid #c37aff; border-radius:18px; background:radial-gradient(ellipse at top,#39204e,#100b17 72%); box-shadow:0 0 55px #8b3ac855; text-align:center; position:relative; overflow:hidden; }
+.doppel-minigame-card h2 { color:#e4b5ff; letter-spacing:.08em; font-size:clamp(1.1rem,4vw,1.7rem); }
+.doppel-minigame-card p { opacity:.82; }
+.doppel-minigame-card button,.doppel-minigame-card input { font:inherit; }
+.doppel-action { border:1px solid #e0b3ff; border-radius:10px; background:#7b2caa; color:white; padding:12px 22px; cursor:pointer; margin:12px; }
+.doppel-action.ready { background:#f2ce4b;color:#16101c;box-shadow:0 0 25px #ffd859; }
+.doppel-minigame-card input { width:160px; padding:10px; border-radius:8px; background:#160d20;color:white;border:1px solid #bd7ce9; }
+.doppel-target { position:absolute; left:50%;top:50%; width:56px;height:56px;border:0;border-radius:50%;color:#fff;background:#b858ed;box-shadow:0 0 24px #d58aff;cursor:pointer;transition:left .14s,top .14s; }
+.doppel-timer { margin-top:20px;color:#d6b8ef;font-size:.95rem; }
+.doppel-pads { display:grid;grid-template-columns:repeat(2,72px);justify-content:center;gap:10px;margin:22px; }
+.doppel-pads button { width:72px;height:72px;border:1px solid #bd87da;border-radius:16px;background:#261833;color:#e8d5f2;cursor:pointer; }
+.doppel-pads button.lit { background:#edc956;color:#251526;box-shadow:0 0 24px #ffe483; }
+.doppel-arrow { font-size:4rem;color:#f3cb58;margin:10px; }
+.doppel-dodge-pad { display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:7px;justify-content:center;margin:8px auto 0; }
+.doppel-dodge-pad button { border:1px solid #d5b3f0;border-radius:12px;background:#261833;color:#fff;font-size:1.55rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent; }
+.doppel-dodge-pad button:active { background:#a34bd4;transform:scale(.94); }
+.doppel-dodge-pad span { display:block; }
+.doppel-choice-row { display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px auto 0; }
+.doppel-choice { min-width:52px;min-height:48px;padding:8px 13px;border:1px solid #bd87da;border-radius:12px;background:#261833;color:#fff;font:700 1.15rem 'Orbitron',monospace;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent; }
+.doppel-choice:active { background:#a34bd4;transform:scale(.95); }
+.doppel-count-dots { min-height:36px;margin:22px 0 4px;color:#e1c0ff;font-size:1.8rem;letter-spacing:.12em; }
+.doppel-pattern { margin:22px 0 4px;color:#e1c0ff;font-size:1.35rem;letter-spacing:.1em; }
+.doppel-event-overlay { z-index:28030; background:#000; }
+.doppel-event-content { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;max-width:90vw; }
+.doppel-cutscene .doppel-event-content { min-height:65vh; }
+.doppel-event-title,.doppel-event-body { color:#f4d34f;font-family:'Orbitron',monospace;font-weight:800;line-height:1.5;text-shadow:0 0 15px #b59624; }
+.doppel-event-title { font-size:clamp(2rem,8vw,5rem); }
+.doppel-got-you .doppel-event-title { color:#d08aff;text-shadow:0 0 15px #b247ef,0 0 34px #8b31c9; }
+.doppel-event-body { font-size:clamp(1rem,3vw,1.6rem); }
+.doppel-emperor-card { display:flex;flex-direction:column;align-items:center;gap:12px;width:min(280px,75vw);padding:14px;border:0;outline:none;border-radius:14px;background:#17120c;color:#f6dc76;font:inherit;cursor:pointer;box-shadow:0 0 30px #d7af4370;animation:emperor-appear .8s ease both; }
+.doppel-emperor-card:focus,.doppel-emperor-card:focus-visible { outline:none; }
+.doppel-cutscene .doppel-event-body { transition:opacity .16s ease; }
+.doppel-emperor-card img { width:100%;height:min(35vh,250px);object-fit:contain; }
+.doppel-emperor-card strong { font-size:1.05rem; }
+.doppel-emperor-card span { font-size:.82rem; }
+@keyframes emperor-appear { from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none} }
+.doppel-reward-flash { position:fixed;z-index:28050;left:50%;top:43%;transform:translate(-50%,-50%) scale(.55);opacity:0;pointer-events:none;color:#e5c9ff;font:900 clamp(2rem,8vw,5.5rem) 'Orbitron',monospace;text-shadow:0 0 12px #ad48ff,0 0 38px #882bcc;text-align:center;white-space:nowrap; }
+.doppel-reward-flash.show { animation:doppel-reward-pop 1.6s cubic-bezier(.15,.85,.25,1) both; }
+@keyframes doppel-reward-pop { 0%{opacity:0;transform:translate(-50%,-50%) scale(.45)} 18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)} 72%{opacity:1;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(-50%,-58%) scale(.96)} }
+@media(max-width:600px){.doppel-minigame-card{padding:20px;min-height:280px}.doppel-reward-flash{white-space:normal;width:95vw}}
