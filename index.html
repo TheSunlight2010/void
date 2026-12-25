@@ -1754,7 +1754,24 @@
                 localStorage.getItem('finnHotelUnlockValidated') === '1';
             if (!finnHotelMode) localStorage.removeItem('finnHotelOnReload');
         } catch (e) {}
-        if (finnHotelMode) document.documentElement.classList.add('finn-hotel-mode');
+        if (finnHotelMode) {
+            document.documentElement.classList.add('finn-hotel-mode');
+            const exitPhone = document.createElement('button');
+            exitPhone.id = 'finn-hotel-emergency-exit';
+            exitPhone.type = 'button';
+            exitPhone.textContent = 'RETURN TO UNBROKEN';
+            exitPhone.setAttribute('aria-label', 'Exit Finn phone mode and reset its ending unlock');
+            exitPhone.addEventListener('click', () => {
+                try {
+                    ['finnHotelOnReload', 'finnHotelUnlockValidated', 'finnPhonePermanentlyClosed', 'finnRememberPermanentlyGone', 'finnRememberUses'].forEach(key => localStorage.removeItem(key));
+                } catch (e) {}
+                window.location.reload();
+            });
+            document.body.appendChild(exitPhone);
+            window.setTimeout(() => {
+                if (!document.getElementById('finn-hotel-root')) exitPhone.textContent = 'PHONE DID NOT LOAD · RETURN TO GAME';
+            }, 1800);
+        }
         const modules = finnHotelMode ? ['finn-hotel.js'] : ['game.js', 'bio.js', 'effectshow.js', 'FINDME.js', 'helper-monologue.js'];
         try {
             if (!finnHotelMode && localStorage.getItem('unbrokenDetonatorEnding') === '1') modules.push('boom-route.js');
